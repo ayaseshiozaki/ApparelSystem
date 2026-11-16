@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
@@ -22,6 +21,7 @@
         <p>検索結果一覧</p>
 
         <table border="1">
+
             <thead>
             <tr>
                 <th>売上ID</th>
@@ -40,21 +40,74 @@
             <!-- 検索結果がある場合 -->
             <tr th:each="sale : ${sales}">
 
+                <!-- 売上ID -->
                 <td th:text="${sale.saleID}"></td>
 
+                <!-- 明細ID -->
                 <td th:text="${sale.lineID}"></td>
 
+                <!-- 販売日時 -->
                 <td th:text="${sale.saleDateAndTime}"></td>
 
+                <!-- 数量 -->
                 <td th:text="${sale.quantity}"></td>
 
-                <td th:text="${sale.buyersAgeGroup}"></td>
-
-                <td th:text="${sale.buyersGender}"></td>
-
-                <td th:text="${sale.paymentMethod}"></td>
-
+                <!-- 年代 -->
                 <td>
+                    <span th:if="${sale.buyersAgeGroup == '1'}">
+                        10代
+                    </span>
+
+                    <span th:if="${sale.buyersAgeGroup == '2'}">
+                        20代
+                    </span>
+
+                    <span th:if="${sale.buyersAgeGroup == '3'}">
+                        30代
+                    </span>
+
+                    <span th:if="${sale.buyersAgeGroup == '4'}">
+                        40代
+                    </span>
+
+                    <span th:if="${sale.buyersAgeGroup == '5'}">
+                        50代以上
+                    </span>
+                </td>
+
+                <!-- 性別 -->
+                <td>
+                    <span th:if="${sale.buyersGender == '1'}">
+                        男性
+                    </span>
+
+                    <span th:if="${sale.buyersGender == '2'}">
+                        女性
+                    </span>
+
+                    <span th:if="${sale.buyersGender == '3'}">
+                        その他
+                    </span>
+                </td>
+
+                <!-- 支払方法 -->
+                <td>
+                    <span th:if="${sale.paymentMethod == '1'}">
+                        現金
+                    </span>
+
+                    <span th:if="${sale.paymentMethod == '2'}">
+                        カード
+                    </span>
+
+                    <span th:if="${sale.paymentMethod == '3'}">
+                        QRコード
+                    </span>
+                </td>
+
+                <!-- 削除ボタン -->
+                <td>
+
                     <form th:action="@{/sales/delete-confirm}"
                           method="get">
 
@@ -62,30 +115,36 @@
                                name="saleID"
                                th:value="${sale.saleID}">
 
-                        <button type="submit" class="btn-delete">
+                        <button type="submit"
+                                class="btn-delete">
                             削除
                         </button>
 
                     </form>
+
                 </td>
 
             </tr>
 
             <!-- 検索結果が0件の場合 -->
             <tr th:if="${#lists.isEmpty(sales)}">
+
                 <td colspan="8">
                     該当する売上情報はありません。
                 </td>
+
             </tr>
 
             </tbody>
+
         </table>
 
     </div>
 
     <div class="button-area">
 
-        <button type="button" class="btn-back"
+        <button type="button"
+                class="btn-back"
                 onclick="location.href='/sales/delete-form'">
             戻る
         </button>
@@ -95,4 +154,5 @@
 </div>
 
 </body>
+
 </html>

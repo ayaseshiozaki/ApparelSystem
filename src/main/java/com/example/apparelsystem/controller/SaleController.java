@@ -1,7 +1,9 @@
 package com.example.apparelsystem.controller;
 
 import com.example.apparelsystem.model.Sale;
+import com.example.apparelsystem.model.SaleDeleteLog;
 import com.example.apparelsystem.repository.SaleRepository;
+import com.example.apparelsystem.repository.SaleDeleteLogRepository;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -17,9 +19,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class SaleController {
 
     private final SaleRepository saleRepository;
+    private final SaleDeleteLogRepository saleDeleteLogRepository;
 
-    public SaleController(SaleRepository saleRepository) {
+    public SaleController(
+            SaleRepository saleRepository,
+            SaleDeleteLogRepository saleDeleteLogRepository) {
+
         this.saleRepository = saleRepository;
+        this.saleDeleteLogRepository = saleDeleteLogRepository;
     }
 
     /**
@@ -392,8 +399,10 @@ public class SaleController {
     /**
      * 売上情報を論理削除
      *
-     * 実際にレコードをDELETEするのではなく、
+     * 実際にレコードをDELETEせず、
      * DeleteFlagを0から1へ変更する。
+     *
+     * 同時に削除履歴をsale_delete_logへ保存する。
      */
     @PostMapping("/delete")
     public String deleteSale(
@@ -431,8 +440,35 @@ public class SaleController {
         // 論理削除
         sale.setDeleteFlag(1);
 
-        // DB更新
+        // 売上情報をDB更新
         saleRepository.save(sale);
+
+
+        // ★ 削除履歴を作成
+        SaleDeleteLog deleteLog =
+                new SaleDeleteLog();
+
+        // どの売上を削除したか
+        deleteLog.setSaleID(
+                sale.getSaleID()
+        );
+
+        // いつ削除したか
+        deleteLog.setDeletedAt(
+                LocalDateTime.now()
+        );
+
+        // 誰が削除したか
+        // ログイン機能がまだないため一旦固定
+        deleteLog.setDeletedBy(
+                "未設定"
+        );
+
+        // ★ 削除履歴をDBへ保存
+        saleDeleteLogRepository.save(
+                deleteLog
+        );
+
 
         redirectAttributes.addFlashAttribute(
                 "message",
