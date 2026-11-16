@@ -1,112 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-  <meta charset="UTF-8">
-  <title>売上情報検索</title>
-  <link rel="stylesheet"
-        th:href="@{/css/03-17-uriage/07-uriage_sakuzyo.css}">
+    <meta charset="UTF-8">
+    <title>売上情報削除</title>
+    <link rel="stylesheet" href="../../static/css/03-17-uriage/07-uriage_sakuzyo.css"
+          th:href="@{/css/03-17-uriage/07-uriage_sakuzyo.css}">
 </head>
 
 <body>
-<div class="page-wrapper">
-  <h1 class="page-title">売上情報検索</h1>
-  <p class="section-label">検索条件</p>
 
-  <form th:action="@{/sales/delete-search}" method="get">
+<div class="container">
 
-    <div class="form-area">
+    <h1>売上情報削除</h1>
+    <p class="section-label">削除する売上を検索します（空欄の項目は条件に入りません）</p>
 
-      <!-- 左カラム -->
-      <div class="left-col">
+    <form action="08-uriage_kensaku_kekka.html" th:action="@{/sales/delete-search}" method="get">
 
-        <div class="form-row">
-          <label>売上ID</label>
-          <input type="text" name="saleID"
-                 placeholder="売上IDを入力">
+        <div class="form-grid">
+
+            <label for="saleID">売上ID</label>
+            <input id="saleID" type="text" name="saleID" maxlength="8" placeholder="一部だけでもOK">
+
+            <label for="lineID">明細ID</label>
+            <input id="lineID" type="text" name="lineID" maxlength="8" placeholder="一部だけでもOK">
+
+            <label for="saleDate">販売日</label>
+            <input id="saleDate" type="date" name="saleDate">
+
+            <label for="quantity">数量</label>
+            <input id="quantity" type="number" name="quantity" min="1" placeholder="例：2">
+
+            <label for="productName">商品名</label>
+            <input id="productName" type="text" name="productName" placeholder="一部だけでもOK">
+
+            <label for="unitPrice">単価</label>
+            <input id="unitPrice" type="number" name="unitPrice" min="0" placeholder="例：3000">
+
+            <label for="contactPerson">担当者番号</label>
+            <input id="contactPerson" type="number" name="contactPerson" min="1" placeholder="例：101">
+
+            <label for="contactPersonName">担当者名</label>
+            <input id="contactPersonName" type="text" name="contactPersonName" placeholder="一部だけでもOK">
+
+            <label for="ageGroup">年代</label>
+            <select id="ageGroup" name="ageGroup">
+                <option value="">すべて</option>
+                <option value="1">10代</option>
+                <option value="2">20代</option>
+                <option value="3">30代</option>
+                <option value="4">40代</option>
+                <option value="5">50代以上</option>
+            </select>
+
+            <label for="gender">性別</label>
+            <select id="gender" name="gender">
+                <option value="">すべて</option>
+                <option value="1">男性</option>
+                <option value="2">女性</option>
+            </select>
+
+            <label for="paymentMethod">支払方法</label>
+            <select id="paymentMethod" name="paymentMethod">
+                <option value="">すべて</option>
+                <option value="1">現金</option>
+                <option value="2">カード</option>
+                <option value="3">QRコード</option>
+            </select>
+
         </div>
 
-        <div class="form-row">
-          <label>明細ID</label>
-          <input type="text" name="lineID"
-                 placeholder="明細IDを入力">
+        <!-- エラーメッセージ -->
+        <p class="error" th:if="${errorMessage}" th:text="${errorMessage}">エラーメッセージ</p>
+
+        <div class="button-area">
+            <button type="submit" class="search-btn">検索</button>
+            <button type="button" class="back-btn" onclick="location.href='/uriage'">戻る</button>
         </div>
 
-        <div class="form-row">
-          <label>販売日</label>
-          <input type="date" name="saleDate" class="input-date">
-        </div>
+    </form>
 
-        <div class="form-row">
-          <label>商品名</label>
-          <select>
-            <option>アイテムの検索</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label>単価</label>
-          <input type="text" placeholder="（例）¥3000">
-        </div>
-
-        <div class="form-row">
-          <label>担当者名</label>
-          <input type="text" value="担当者名表示(修正不可)"
-                 readonly class="input-readonly">
-        </div>
-
-        <div class="form-row align-top">
-          <label>支払方法</label>
-          <select name="paymentMethod">
-            <option value="">すべて</option>
-            <option value="1">現金</option>
-            <option value="2">カード</option>
-            <option value="3">QRコード</option>
-          </select>
-        </div>
-
-      </div>
-
-      <!-- 右カラム -->
-      <div class="right-col">
-
-        <div class="form-row">
-          <label>年代</label>
-          <select name="ageGroup" class="select-narrow">
-            <option value="">すべて</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-          </select>
-        </div>
-
-        <div class="form-row gender-row">
-          <label>性別</label>
-          <select name="gender">
-            <option value="">すべて</option>
-            <option value="1">男性</option>
-            <option value="2">女性</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label>数量</label>
-          <input type="number" name="quantity"
-                 placeholder="数量を記載" class="input-short">
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ボタン -->
-    <div class="button-row">
-      <button type="submit" class="btn-search">検索</button>
-      <button type="button" class="btn-back"
-              onclick="location.href='/uriage'">戻る</button>
-    </div>
-
-  </form>
 </div>
+
 </body>
 </html>
