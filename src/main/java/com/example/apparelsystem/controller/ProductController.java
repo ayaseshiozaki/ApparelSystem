@@ -40,6 +40,7 @@ public class ProductController {
         // ★移動後のパスとファイル名に合わせる
         return "44-X-shouhin/44-shouhin_touroku";
     }
+
     // ② 商品登録（確認）画面を表示
     @PostMapping("/product/confirm")
     public String confirmRegister(@ModelAttribute Product product, Model model) {
@@ -51,8 +52,9 @@ public class ProductController {
     // ③ DBに保存して（完了）画面を表示
     @PostMapping("/product/complete")
     public String completeRegister(@ModelAttribute Product product) {
+        System.out.println("★登録リクエスト受信 ID: " + product.getProductID() + " / 商品名: " + product.getProductName());
         productRepository.save(product);
-        // ★フォルダ名とファイル名を実物と完全一致させる
+        System.out.println("★save処理完了！");
         return "44-X-shouhin/46-shouhin_touroku_kanryou";
     }
 }
