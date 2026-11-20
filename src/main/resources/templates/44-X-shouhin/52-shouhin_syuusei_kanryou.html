@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品修正完了</title>
+    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/33-siiresaki_touroku_kanryou.css(v=2)}">
+</head>
+<body>
+
+<div class="container">
+    <h1>商品修正完了</h1>
+
+    <p class="message">商品情報を更新しました</p>
+
+    <div class="button-area" style="gap: 20px;">
+        <button type="button" class="back-btn" th:onclick="|location.href='@{/product/menu}'|">メニューへ戻る</button>
+        <button type="button" class="back-btn" th:onclick="|location.href='@{/product/search}'|">続けて検索する</button>
+    </div>
+</div>
+
+</body>
+</html>
