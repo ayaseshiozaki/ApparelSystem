@@ -1,35 +1,60 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>仕入れ先一覧</title>
+    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/35-siiresaki_syuusei_kennsaku_kekka.css(v=2)}">
+    <style>
+        .container {
+            width: 1600px;
+            max-width: 95%;
+        }
+        th, td {
+            font-size: 14px;
+            padding: 10px 12px;
+            white-space: nowrap;
+        }
+    </style>
 </head>
 <body>
-    <h1>仕入れ先一覧(Spring Boot + Thymeleaf)</h1>
 
-    <table border="1">
-        <thead>
+<div class="container">
+    <h1>仕入れ先一覧</h1>
+
+    <div class="result-box" style="overflow-x: auto;">
+        <p th:if="${#lists.isEmpty(suppliers)}">登録されている仕入れ先がありません。</p>
+
+        <table th:if="${not #lists.isEmpty(suppliers)}">
+            <thead>
             <tr>
-                <th>仕入れ先ID</th>
+                <th>仕入れID</th>
                 <th>仕入れ先名</th>
-                <th>仕入れ先住所</th>
+                <th>住所</th>
                 <th>電話番号</th>
                 <th>担当者名</th>
                 <th>メールアドレス</th>
                 <th>登録日</th>
             </tr>
-        </thead>
-        <tbody>
+            </thead>
+            <tbody>
             <tr th:each="s : ${suppliers}">
-                <td th:text="${s.supplierID}">ダミーID</td>
-                <td th:text="${s.supplierName}">ダミー名</td>
-                <td th:text="${s.supplierAddress}">ダミー住所</td>
-                <td th:text="${s.phoneNumber}">ダミー電話番号</td>
-                <td th:text="${s.contactPersonName}">ダミー担当者名</td>
-                <td th:text="${s.mailAddress}">ダミーメールアドレス</td>
-                <td th:text="${s.registrationDate}">ダミー登録日</td>
+                <td th:text="${s.supplierID}"></td>
+                <td th:text="${s.supplierName}"></td>
+                <td th:text="${s.supplierAddress}"></td>
+                <td th:text="${s.phoneNumber}"></td>
+                <td th:text="${s.contactPersonName}"></td>
+                <td th:text="${s.mailAddress}"></td>
+                <td th:text="${s.registrationDate}"></td>
             </tr>
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="button-area" style="gap: 20px;">
+        <button type="button" class="back-btn" th:onclick="|location.href='@{/supplier/menu}'|">メニューへ戻る</button>
+        <button type="button" class="back-btn" style="background: var(--main);" th:onclick="|location.href='@{/supplier/register}'|">新規仕入れ先を登録</button>
+    </div>
+</div>
+
 </body>
 </html>
