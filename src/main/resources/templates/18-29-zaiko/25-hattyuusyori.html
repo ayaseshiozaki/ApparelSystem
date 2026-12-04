@@ -2,9 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>発注処理</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/25-hattyuusyori.css">
+
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/25-hattyuusyori.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -23,67 +28,78 @@
 
     <table class="order-table">
         <thead>
-            <tr>
-                <th>商品コード</th>
-                <th>商品名</th>
-                <th>色</th>
-                <th>サイズ</th>
-                <th>在庫数</th>
-                <th>発注数</th>
-                <th>単価(税抜)</th>
-                <th>金額(税抜)</th>
-            </tr>
+        <tr>
+            <th>商品コード</th>
+            <th>商品名</th>
+            <th>色</th>
+            <th>サイズ</th>
+            <th>在庫数</th>
+            <th>発注数</th>
+            <th>単価(税抜)</th>
+            <th>金額(税抜)</th>
+        </tr>
         </thead>
+
         <tbody>
-            <tr>
-                <td>T001</td>
-                <td>ロゴTシャツ</td>
-                <td>ホワイト</td>
-                <td>M</td>
-                <td>12</td>
-                <td>20</td>
-                <td>¥2,500</td>
-                <td>¥50,000</td>
-            </tr>
-            <tr>
-                <td>T001</td>
-                <td>ロゴTシャツ</td>
-                <td>ホワイト</td>
-                <td>L</td>
-                <td>8</td>
-                <td>20</td>
-                <td>¥2,500</td>
-                <td>¥50,000</td>
-            </tr>
-            <tr>
-                <td>P002</td>
-                <td>スウェットパーカー</td>
-                <td>グレー</td>
-                <td>M</td>
-                <td>5</td>
-                <td>10</td>
-                <td>¥4,800</td>
-                <td>¥48,000</td>
-            </tr>
-            <tr>
-                <td>P002</td>
-                <td>スウェットパーカー</td>
-                <td>グレー</td>
-                <td>L</td>
-                <td>3</td>
-                <td>10</td>
-                <td>¥4,800</td>
-                <td>¥48,000</td>
-            </tr>
+        <tr>
+            <td>T001</td>
+            <td>ロゴTシャツ</td>
+            <td>ホワイト</td>
+            <td>M</td>
+            <td>12</td>
+            <td>20</td>
+            <td>¥2,500</td>
+            <td>¥50,000</td>
+        </tr>
+
+        <tr>
+            <td>T001</td>
+            <td>ロゴTシャツ</td>
+            <td>ホワイト</td>
+            <td>L</td>
+            <td>8</td>
+            <td>20</td>
+            <td>¥2,500</td>
+            <td>¥50,000</td>
+        </tr>
+
+        <tr>
+            <td>P002</td>
+            <td>スウェットパーカー</td>
+            <td>グレー</td>
+            <td>M</td>
+            <td>5</td>
+            <td>10</td>
+            <td>¥4,800</td>
+            <td>¥48,000</td>
+        </tr>
+
+        <tr>
+            <td>P002</td>
+            <td>スウェットパーカー</td>
+            <td>グレー</td>
+            <td>L</td>
+            <td>3</td>
+            <td>10</td>
+            <td>¥4,800</td>
+            <td>¥48,000</td>
+        </tr>
         </tbody>
     </table>
 
     <div class="total-area">
-        <p><strong>合計金額（税抜）：</strong> ¥196,000</p>
+        <p>
+            <strong>合計金額（税抜）：</strong>
+            ¥196,000
+        </p>
     </div>
 
     <div class="button-area">
-        <button class="confirm-btn" onclick="location.href='28-hattyuusyorikakunin.html'">発注内容を確認</button>
+        <button type="button"
+                class="confirm-btn"
+                onclick="location.href='/zaiko/hattyuu/kakunin'">
+            発注内容を確認
+        </button>
     </div>
 
 </div>

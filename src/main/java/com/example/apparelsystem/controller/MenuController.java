@@ -42,15 +42,4 @@ public class MenuController {
         return "30-43-siiresaki/30-siiresaki_kannri";
     }
 
-    // 在庫一覧表示
-    @GetMapping("/zaiko/ichiran")
-    public String zaikoIchiran() {
-        return "18-29-zaiko/19-zaikoitiranhyouzi";
-    }
-
-    // 発注処理
-    @GetMapping("/zaiko/hattyuu")
-    public String hattyuu() {
-        return "18-29-zaiko/25-hattyuusyori";
-    }
 }

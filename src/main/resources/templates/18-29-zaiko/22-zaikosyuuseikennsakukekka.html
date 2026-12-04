@@ -2,9 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>検索結果一覧</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/22-zaikosyuuseikennsakukekka.css">
+
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/22-zaikosyuuseikennsakukekka.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -16,9 +21,28 @@
     </div>
 
     <div class="button-area">
-        <button class="edit-btn" onclick="location.href='21-zaikosyousaisyuusei.html'">修正</button>
-        <button class="delete-btn" onclick="location.href='20-zaikosyousaihyouzi.html'">削除</button>
-        <button class="back-btn" onclick="location.href='18-zaikokannri.html'">戻る</button>
+
+        <!-- 修正画面へ -->
+        <button type="button"
+                class="edit-btn"
+                onclick="location.href='/zaiko/shuusei'">
+            修正
+        </button>
+
+        <!-- 在庫詳細表示へ -->
+        <button type="button"
+                class="delete-btn"
+                onclick="location.href='/zaiko/shousai'">
+            削除
+        </button>
+
+        <!-- 在庫管理画面へ戻る -->
+        <button type="button"
+                class="back-btn"
+                onclick="location.href='/zaiko'">
+            戻る
+        </button>
+
     </div>
 
 </div>

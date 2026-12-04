@@ -2,9 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>発注詳細 入力確認</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/28-hattyuusyorikakunin.css">
+
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/28-hattyuusyorikakunin.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -37,8 +42,21 @@
         <p class="question">登録してよろしいですか？</p>
 
         <div class="button-area">
-            <button class="register-btn" onclick="location.href='29-hattyuusyorizikkannryou.html'">登録</button>
-            <button class="cancel-btn" onclick="location.href='27-hattyuusyorizikkou.html'">キャンセル</button>
+
+            <!-- 発注完了画面（29）へ -->
+            <button type="button"
+                    class="register-btn"
+                    onclick="location.href='/zaiko/hattyuu/kanryou'">
+                登録
+            </button>
+
+            <!-- 発注詳細入力画面（27）へ -->
+            <button type="button"
+                    class="cancel-btn"
+                    onclick="location.href='/zaiko/hattyuu/jikkou'">
+                キャンセル
+            </button>
+
         </div>
 
     </div>

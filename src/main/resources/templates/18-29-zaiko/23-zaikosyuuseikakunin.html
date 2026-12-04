@@ -2,9 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>修正確認</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/23-zaikosyuuseikakunin.css">
+
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/23-zaikosyuuseikakunin.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -16,8 +21,21 @@
     </div>
 
     <div class="button-area">
-        <button class="exec-btn" onclick="location.href='24-zaikosyuuseikanryou.html'">修正実行</button>
-        <button class="back-btn" onclick="location.href='21-zaikosyousaisyuusei.html'">修正入力へ戻る</button>
+
+        <!-- 修正完了画面へ -->
+        <button type="button"
+                class="exec-btn"
+                onclick="location.href='/zaiko/shuusei/kanryou'">
+            修正実行
+        </button>
+
+        <!-- 修正入力画面へ戻る -->
+        <button type="button"
+                class="back-btn"
+                onclick="location.href='/zaiko/shuusei'">
+            修正入力へ戻る
+        </button>
+
     </div>
 
 </div>
