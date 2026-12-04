@@ -1,27 +1,44 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>メインメニュー</title>
-<link rel="stylesheet" href="../static/css/02-index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>メインメニュー</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/02-index.css">
 </head>
+
 <body>
 
 <div class="menu-container">
+
+  <!-- 売上管理 -->
   <div class="menu-card" onclick="location.href='/uriage'">
-    <div class="icon-box"><img src="images/image.jpg" alt="売上管理"></div>
+    <div class="icon-box">
+      <img src="/images/image.jpg" alt="売上管理">
+    </div>
     <p class="menu-label">売上管理</p>
   </div>
 
+  <!-- 在庫管理 -->
   <div class="menu-card" onclick="location.href='/zaiko'">
-    <div class="icon-box"><img src="images/image.jpg" alt="在庫管理"></div>
+    <div class="icon-box">
+      <img src="/images/image.jpg" alt="在庫管理">
+    </div>
     <p class="menu-label">在庫管理</p>
   </div>
 
+  <!-- 仕入れ先管理 -->
   <div class="menu-card" onclick="location.href='/siireasaki'">
-    <div class="icon-box"><img src="images/image.jpg" alt="仕入れ先管理"></div>
+    <div class="icon-box">
+      <img src="/images/image.jpg" alt="仕入れ先管理">
+    </div>
     <p class="menu-label">仕入れ先管理</p>
   </div>
+
 </div>
+
 </body>
 </html>
