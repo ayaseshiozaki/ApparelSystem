@@ -51,6 +51,7 @@ public class SaleController {
             @ModelAttribute Sale sale,
             RedirectAttributes redirectAttributes) {
 
+        // 売上IDの必須チェック
         if (sale.getSaleID() == null
                 || sale.getSaleID().isBlank()) {
 
@@ -62,6 +63,7 @@ public class SaleController {
             return "redirect:/sales/new";
         }
 
+        // 売上IDの文字数チェック
         if (sale.getSaleID().length() > 8) {
 
             redirectAttributes.addFlashAttribute(
@@ -72,6 +74,7 @@ public class SaleController {
             return "redirect:/sales/new";
         }
 
+        // 明細ID・受付IDの必須チェック
         if (sale.getLineID() == null
                 || sale.getLineID().isBlank()
                 || sale.getAcceptanceID() == null
@@ -85,6 +88,7 @@ public class SaleController {
             return "redirect:/sales/new";
         }
 
+        // 明細ID・受付IDの文字数チェック
         if (sale.getLineID().length() > 8
                 || sale.getAcceptanceID().length() > 8) {
 
@@ -96,6 +100,7 @@ public class SaleController {
             return "redirect:/sales/new";
         }
 
+        // 売上IDの重複チェック
         if (saleRepository.existsById(sale.getSaleID())) {
 
             redirectAttributes.addFlashAttribute(
@@ -106,6 +111,7 @@ public class SaleController {
             return "redirect:/sales/new";
         }
 
+        // 売上日時が未入力の場合は現在日時
         if (sale.getSaleDateAndTime() == null) {
             sale.setSaleDateAndTime(LocalDateTime.now());
         }
@@ -113,6 +119,7 @@ public class SaleController {
         // 新規登録なので削除フラグは0
         sale.setDeleteFlag(0);
 
+        // DB登録
         saleRepository.save(sale);
 
         redirectAttributes.addFlashAttribute(
@@ -365,7 +372,7 @@ public class SaleController {
                         .findById(saleID)
                         .orElse(null);
 
-        // 対象が存在しない
+        // 対象が存在しない場合
         if (sale == null) {
 
             redirectAttributes.addFlashAttribute(
@@ -376,7 +383,7 @@ public class SaleController {
             return "redirect:/sales/delete-form";
         }
 
-        // すでに削除済み
+        // すでに削除済みの場合
         if (sale.getDeleteFlag() != null
                 && sale.getDeleteFlag() == 1) {
 
@@ -399,10 +406,8 @@ public class SaleController {
     /**
      * 売上情報を論理削除
      *
-     * 実際にレコードをDELETEせず、
-     * DeleteFlagを0から1へ変更する。
-     *
-     * 同時に削除履歴をsale_delete_logへ保存する。
+     * レコードをDELETEせず、DeleteFlagを1に変更する。
+     * 同時に削除履歴を保存する。
      */
     @PostMapping("/delete")
     public String deleteSale(
@@ -414,7 +419,7 @@ public class SaleController {
                         .findById(saleID)
                         .orElse(null);
 
-        // 対象が存在しない
+        // 対象が存在しない場合
         if (sale == null) {
 
             redirectAttributes.addFlashAttribute(
@@ -425,7 +430,7 @@ public class SaleController {
             return "redirect:/sales/delete-form";
         }
 
-        // すでに削除済み
+        // すでに削除済みの場合
         if (sale.getDeleteFlag() != null
                 && sale.getDeleteFlag() == 1) {
 
@@ -443,32 +448,21 @@ public class SaleController {
         // 売上情報をDB更新
         saleRepository.save(sale);
 
-
-        // ★ 削除履歴を作成
-        SaleDeleteLog deleteLog =
-                new SaleDeleteLog();
+        // 削除履歴を作成
+        SaleDeleteLog deleteLog = new SaleDeleteLog();
 
         // どの売上を削除したか
-        deleteLog.setSaleID(
-                sale.getSaleID()
-        );
+        deleteLog.setSaleID(sale.getSaleID());
 
         // いつ削除したか
-        deleteLog.setDeletedAt(
-                LocalDateTime.now()
-        );
+        deleteLog.setDeletedAt(LocalDateTime.now());
 
         // 誰が削除したか
         // ログイン機能がまだないため一旦固定
-        deleteLog.setDeletedBy(
-                "未設定"
-        );
+        deleteLog.setDeletedBy("未設定");
 
-        // ★ 削除履歴をDBへ保存
-        saleDeleteLogRepository.save(
-                deleteLog
-        );
-
+        // 削除履歴をDBへ保存
+        saleDeleteLogRepository.save(deleteLog);
 
         redirectAttributes.addFlashAttribute(
                 "message",
@@ -486,8 +480,11 @@ public class SaleController {
 
         return "03-17-uriage/16-uriage_zyouhou_sakuzyo_kanryou";
     }
+
     /**
-     * 2026年の月別売上集計画面
+     * 2026年の売上集計画面
+     *
+     * 月別売上数量・売れ筋TOP10・死に筋ワースト10を表示する。
      */
     @GetMapping("/summary")
     public String showSalesSummary(Model model) {
@@ -499,11 +496,11 @@ public class SaleController {
         LocalDateTime end =
                 LocalDateTime.of(2027, 1, 1, 0, 0);
 
-        // DBから月別集計結果を取得
+        // ① 月別売上数量を取得
         List<Object[]> results =
                 saleRepository.getMonthlySales(start, end);
 
-        // 1月～12月の集計結果を格納
+        // 1月～12月の集計結果
         long[] monthlySales = new long[12];
 
         for (Object[] row : results) {
@@ -514,9 +511,76 @@ public class SaleController {
             monthlySales[month - 1] = quantity;
         }
 
-        // HTMLへ渡す
-        model.addAttribute("monthlySales", monthlySales);
+        // 月別売上数量をHTMLへ渡す
+        model.addAttribute(
+                "monthlySales",
+                monthlySales
+        );
 
+        // ② 売れ筋商品TOP10を取得
+        List<Object[]> top10Products =
+                saleRepository.getTop10Products(start, end);
+
+        model.addAttribute(
+                "top10Products",
+                top10Products
+        );
+
+        // ③ 死に筋商品ワースト10を取得
+        List<Object[]> worst10Products =
+                saleRepository.getWorst10Products(start, end);
+
+        model.addAttribute(
+                "worst10Products",
+                worst10Products
+        );
+
+        // ④ 売上集計画面を表示
         return "03-17-uriage/17-uriagesyuukei";
+    }
+
+    /**
+     * 期間指定の売れ筋商品TOP10
+     */
+    @GetMapping("/top10-period")
+    public String showTop10ByPeriod(
+            @RequestParam("startDate") String startDate,
+            @RequestParam("endDate") String endDate,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        // 開始日と終了日を変換
+        LocalDate start = LocalDate.parse(startDate);
+        LocalDate end = LocalDate.parse(endDate);
+
+        // 日付の前後関係を確認
+        if (start.isAfter(end)) {
+
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "開始日は終了日以前の日付を指定してください。"
+            );
+
+            return "redirect:/sales/summary";
+        }
+
+        // 開始日の0時から終了日の翌日0時まで
+        LocalDateTime startDateTime = start.atStartOfDay();
+        LocalDateTime endDateTime = end.plusDays(1).atStartOfDay();
+
+        // 指定期間のTOP10を取得
+        List<Object[]> periodTop10 =
+                saleRepository.getTop10Products(
+                        startDateTime,
+                        endDateTime
+                );
+
+        // HTMLへ渡す
+        model.addAttribute("periodTop10", periodTop10);
+        model.addAttribute("startDate", startDate);
+        model.addAttribute("endDate", endDate);
+
+        // 月別集計・年間ランキングも表示する
+        return showSalesSummary(model);
     }
 }

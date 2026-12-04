@@ -10,67 +10,324 @@
           th:href="@{/css/03-17-uriage/17-uriagesyuukei.css}">
 
     <style>
-        .sales-table {
-            width: 100%;
-            border-collapse: collapse;
+        * {
+            box-sizing: border-box;
         }
 
-        .sales-table th,
-        .sales-table td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: center;
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #263445;
+            font-family: "Yu Gothic", "Meiryo", sans-serif;
         }
 
-        .sales-table th {
-            background-color: #f5f5f5;
+        .container {
+            width: 96%;
+            max-width: 1500px;
+            margin: 20px auto;
+            padding: 0;
         }
 
-        .graph-box {
-            margin-top: 30px;
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
         }
 
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #243b53;
+        }
+
+        .info-area {
+            margin: 0;
+            text-align: right;
+            font-size: 13px;
+            color: #66788a;
+        }
+
+        .info-area p {
+            margin: 3px 0;
+        }
+
+        /* 集計カード */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .summary-grid .card {
+            min-width: 0;
+            padding: 14px 18px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            text-align: left;
+        }
+
+        .summary-grid .card h2 {
+            margin: 0 0 8px;
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .summary-grid .card .value {
+            margin: 0;
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        /* グラフと月別一覧 */
+        .monthly-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .panel {
+            min-width: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .panel h2 {
+            margin: 0 0 14px;
+            font-size: 17px;
+            color: #334155;
+        }
+
+        /* 月別グラフ */
         .chart-container {
             display: flex;
-            align-items: flex-end;
+            align-items: stretch;
             justify-content: space-around;
-            gap: 8px;
-            height: 300px;
-            padding: 30px 10px 10px;
-            border-bottom: 2px solid #aaa;
+            gap: 5px;
+            height: 250px;
+            padding: 8px 0 0;
         }
 
         .chart-item {
             flex: 1;
-            height: 100%;
+            min-width: 0;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
             align-items: center;
-            min-width: 0;
+        }
+
+        .chart-value {
+            font-size: 11px;
+            color: #475569;
+            height: 20px;
+            text-align: center;
+        }
+
+        .chart-track {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            border-bottom: 1px solid #cbd5e1;
         }
 
         .chart-bar {
             width: 65%;
-            max-width: 50px;
-            background-color: #69a7e8;
+            max-width: 42px;
+            background: linear-gradient(180deg, #60a5fa, #2563eb);
             border-radius: 5px 5px 0 0;
-            min-height: 0;
-        }
-
-        .chart-value {
-            font-size: 12px;
-            margin-bottom: 5px;
+            transition: height 0.3s;
         }
 
         .chart-label {
-            font-size: 12px;
+            font-size: 11px;
             margin-top: 8px;
+            color: #475569;
         }
 
-        .button-area {
-            margin-top: 30px;
+        /* 表 */
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .sales-table th,
+        .sales-table td {
+            padding: 7px 10px;
+            border-bottom: 1px solid #e2e8f0;
             text-align: center;
+        }
+
+        .sales-table th {
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .sales-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* 月別一覧を2列にする */
+        .monthly-table-wrap {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .monthly-table-wrap .sales-table th,
+        .monthly-table-wrap .sales-table td {
+            padding: 5px 8px;
+        }
+
+        /* ランキング */
+        .ranking-section {
+            margin-top: 16px;
+        }
+
+        .ranking-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .ranking-description {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0 0 12px;
+        }
+
+        /* 期間指定 */
+        .period-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .period-form label {
+            font-size: 13px;
+        }
+
+        .period-form input {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .search-btn {
+            padding: 9px 20px;
+            background: #2563eb;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+        }
+
+        .period-result {
+            margin-top: 14px;
+        }
+
+        .period-result h3 {
+            font-size: 15px;
+        }
+
+        /* 戻るボタン */
+        .button-area {
+            margin-top: 16px;
+            text-align: right;
+        }
+
+        .back-btn {
+            padding: 10px 22px;
+            background: #64748b;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* 画面幅が狭い場合 */
+        @media (max-width: 900px) {
+            .monthly-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .info-area {
+                text-align: left;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .monthly-table-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 220px;
+            }
+
+            .tab-btn {
+                flex: 1;
+                padding: 10px;
+            }
         }
     </style>
 </head>
@@ -79,15 +336,19 @@
 
 <div class="container">
 
-    <h1>売上集計</h1>
+    <!-- ヘッダー -->
+    <div class="dashboard-header">
 
-    <!-- 集計期間 -->
-    <div class="info-area">
-        <p>期間：2026年1月 ～ 2026年12月</p>
-        <p>集計対象：削除されていない売上データ</p>
+        <h1>売上集計ダッシュボード</h1>
+
+        <div class="info-area">
+            <p>集計期間：2026年1月 ～ 12月</p>
+            <p>削除されていない売上データを対象</p>
+        </div>
+
     </div>
 
-    <!-- 集計情報 -->
+    <!-- 集計カード -->
     <div class="summary-grid">
 
         <div class="card">
@@ -112,49 +373,262 @@
 
     </div>
 
-    <!-- 月別売上グラフ -->
-    <div class="graph-box">
+    <!-- 月別グラフと月別一覧 -->
+    <div class="monthly-grid">
 
-        <h2>2026年 月別売上数量グラフ</h2>
+        <!-- 月別グラフ -->
+        <section class="panel">
 
-        <div class="chart-container" id="salesChart">
-        </div>
+            <h2>2026年 月別売上数量グラフ</h2>
+
+            <div class="chart-container" id="salesChart"></div>
+
+        </section>
+
+        <!-- 月別一覧 -->
+        <section class="panel">
+
+            <h2>月別売上一覧</h2>
+
+            <div class="monthly-table-wrap">
+
+                <!-- 1月～6月 -->
+                <table class="sales-table">
+                    <thead>
+                    <tr>
+                        <th>月</th>
+                        <th>販売数量</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="quantity, stat : ${monthlySales}"
+                        th:if="${stat.index < 6}">
+
+                        <td th:text="${stat.count} + '月'"></td>
+                        <td th:text="${quantity} + '点'"></td>
+
+                    </tr>
+                    </tbody>
+                </table>
+
+                <!-- 7月～12月 -->
+                <table class="sales-table">
+                    <thead>
+                    <tr>
+                        <th>月</th>
+                        <th>販売数量</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="quantity, stat : ${monthlySales}"
+                        th:if="${stat.index >= 6}">
+
+                        <td th:text="${stat.count} + '月'"></td>
+                        <td th:text="${quantity} + '点'"></td>
+
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
 
     </div>
 
-    <!-- 月別集計一覧 -->
-    <h2 class="table-title">
-        2026年 月別売上一覧
-    </h2>
+    <!-- ランキング -->
+    <section class="panel ranking-section">
 
-    <table class="sales-table">
+        <h2>商品ランキング</h2>
 
-        <thead>
-        <tr>
-            <th>月</th>
-            <th>売上数量</th>
-        </tr>
-        </thead>
+        <!-- タブ切り替え -->
+        <div class="ranking-tabs" role="tablist">
 
-        <tbody>
+            <button type="button"
+                    class="tab-btn active"
+                    data-tab="yearTop"
+                    role="tab"
+                    aria-selected="true">
+                年間売れ筋TOP10
+            </button>
 
-        <tr th:each="quantity, stat : ${monthlySales}">
+            <button type="button"
+                    class="tab-btn"
+                    data-tab="periodTop"
+                    role="tab"
+                    aria-selected="false">
+                期間指定TOP10
+            </button>
 
-            <td th:text="${stat.count} + '月'">
-                1月
-            </td>
+            <button type="button"
+                    class="tab-btn"
+                    data-tab="yearWorst"
+                    role="tab"
+                    aria-selected="false">
+                年間死に筋ワースト10
+            </button>
 
-            <td th:text="${quantity} + '点'">
-                0点
-            </td>
+        </div>
 
-        </tr>
+        <!-- 年間売れ筋 -->
+        <div id="yearTop" class="tab-panel active">
 
-        </tbody>
+            <p class="ranking-description">
+                2026年に販売数量が多かった商品を表示しています。
+            </p>
 
-    </table>
+            <table class="sales-table">
 
-    <!-- 戻るボタン -->
+                <thead>
+                <tr>
+                    <th>順位</th>
+                    <th>商品ID</th>
+                    <th>販売数量</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="product, stat : ${top10Products}">
+                    <td th:text="${stat.count} + '位'"></td>
+                    <td th:text="${product[0]}"></td>
+                    <td th:text="${product[1]} + '点'"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(top10Products)}">
+                    <td colspan="3">
+                        売上データがありません。
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- 期間指定売れ筋 -->
+        <div id="periodTop" class="tab-panel">
+
+            <form class="period-form"
+                  th:action="@{/sales/top10-period}"
+                  method="get">
+
+                <label for="startDate">開始日</label>
+
+                <input type="date"
+                       id="startDate"
+                       name="startDate"
+                       th:value="${startDate}"
+                       required>
+
+                <label for="endDate">終了日</label>
+
+                <input type="date"
+                       id="endDate"
+                       name="endDate"
+                       th:value="${endDate}"
+                       required>
+
+                <button type="submit" class="search-btn">
+                    検索
+                </button>
+
+            </form>
+
+            <p class="error"
+               th:if="${errorMessage}"
+               th:text="${errorMessage}">
+            </p>
+
+            <div class="period-result"
+                 th:if="${periodTop10 != null}">
+
+                <h3>
+                    指定期間の売れ筋TOP10
+                </h3>
+
+                <p>
+                    <span th:text="${startDate}"></span>
+                    ～
+                    <span th:text="${endDate}"></span>
+                </p>
+
+                <table class="sales-table">
+
+                    <thead>
+                    <tr>
+                        <th>順位</th>
+                        <th>商品ID</th>
+                        <th>販売数量</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="product, stat : ${periodTop10}">
+                        <td th:text="${stat.count} + '位'"></td>
+                        <td th:text="${product[0]}"></td>
+                        <td th:text="${product[1]} + '点'"></td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(periodTop10)}">
+                        <td colspan="3">
+                            指定期間に売上データがありません。
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- 年間死に筋 -->
+        <div id="yearWorst" class="tab-panel">
+
+            <p class="ranking-description">
+                2026年の販売数量が少ない商品から表示しています。
+                売上0件の商品も集計対象です。
+            </p>
+
+            <table class="sales-table">
+
+                <thead>
+                <tr>
+                    <th>順位</th>
+                    <th>商品ID</th>
+                    <th>販売数量</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="product, stat : ${worst10Products}">
+                    <td th:text="${stat.count} + '位'"></td>
+                    <td th:text="${product[0]}"></td>
+                    <td th:text="${product[1]} + '点'"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(worst10Products)}">
+                    <td colspan="3">
+                        商品データがありません。
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- 戻る -->
     <div class="button-area">
 
         <button type="button"
@@ -167,9 +641,10 @@
 
 </div>
 
-<!-- Javaから渡された12か月の集計データ -->
+<!-- JavaScript -->
 <script th:inline="javascript">
 
+    // Controllerから取得した月別データ
     const monthlySales = /*[[${monthlySales}]]*/ [];
 
     // 年間販売数量
@@ -178,7 +653,7 @@
         0
     );
 
-    // 月平均販売数量
+    // 月平均
     const monthAverage = yearTotal / 12;
 
     document.getElementById("yearTotal").textContent =
@@ -187,12 +662,12 @@
     document.getElementById("monthAverage").textContent =
         monthAverage.toFixed(1) + "点";
 
-    // 最大値を取得
+    // グラフの最大値
     const maxSales = Math.max(...monthlySales, 1);
 
-    // グラフを表示
     const chart = document.getElementById("salesChart");
 
+    // 月別棒グラフ
     monthlySales.forEach((quantity, index) => {
 
         const item = document.createElement("div");
@@ -202,22 +677,62 @@
         value.className = "chart-value";
         value.textContent = quantity;
 
+        const track = document.createElement("div");
+        track.className = "chart-track";
+
         const bar = document.createElement("div");
         bar.className = "chart-bar";
 
-        const height = (quantity / maxSales) * 100;
+        const height = (Number(quantity) / maxSales) * 100;
         bar.style.height = height + "%";
 
         const label = document.createElement("div");
         label.className = "chart-label";
         label.textContent = (index + 1) + "月";
 
+        track.appendChild(bar);
+
         item.appendChild(value);
-        item.appendChild(bar);
+        item.appendChild(track);
         item.appendChild(label);
 
         chart.appendChild(item);
     });
+
+    // タブ切り替え
+    function switchTab(tabId) {
+
+        document.querySelectorAll(".tab-btn").forEach(button => {
+
+            const active = button.dataset.tab === tabId;
+
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-selected", active);
+        });
+
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+            panel.classList.toggle(
+                "active",
+                panel.id === tabId
+            );
+        });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+            switchTab(button.dataset.tab);
+        });
+
+    });
+
+    // 期間指定の検索結果がある場合は自動でそのタブを開く
+    const hasPeriodResult = /*[[${periodTop10 != null}]]*/ false;
+    const hasPeriodError = /*[[${errorMessage != null}]]*/ false;
+
+    if (hasPeriodResult || hasPeriodError) {
+        switchTab("periodTop");
+    }
 
 </script>
 

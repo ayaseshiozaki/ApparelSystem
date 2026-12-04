@@ -72,35 +72,49 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
             @Param("end") LocalDateTime end
     );
 
-    // 削除されていない売上を全件取得
+    /**
+     * 削除されていない売上を全件取得
+     */
     List<Sale> findByDeleteFlag(Integer deleteFlag);
 
-    // 売上ID + 削除フラグで検索
+    /**
+     * 売上IDと削除フラグで検索
+     */
     List<Sale> findBySaleIDContainingAndDeleteFlag(
             String saleID,
             Integer deleteFlag
     );
-    /*
+
+    /**
      * 削除用：複数条件で売上情報を検索
-     * 削除されていないデータだけを取得する
+     * DeleteFlag = 0 のデータのみ取得
      */
     @Query("""
         SELECT s
         FROM Sale s
         WHERE s.deleteFlag = 0
+
           AND (:saleID IS NULL OR :saleID = ''
                OR s.saleID LIKE CONCAT('%', :saleID, '%'))
+
           AND (:lineID IS NULL OR :lineID = ''
                OR s.lineID LIKE CONCAT('%', :lineID, '%'))
+
           AND (:startDate IS NULL
                OR s.saleDateAndTime >= :startDate)
+
           AND (:endDate IS NULL
                OR s.saleDateAndTime < :endDate)
-          AND (:quantity IS NULL OR s.quantity = :quantity)
+
+          AND (:quantity IS NULL
+               OR s.quantity = :quantity)
+
           AND (:ageGroup IS NULL OR :ageGroup = ''
                OR s.buyersAgeGroup = :ageGroup)
+
           AND (:gender IS NULL OR :gender = ''
                OR s.buyersGender = :gender)
+
           AND (:paymentMethod IS NULL OR :paymentMethod = ''
                OR s.paymentMethod = :paymentMethod)
         """)
@@ -115,19 +129,82 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
             @Param("paymentMethod") String paymentMethod
     );
 
-    // 2026年の月別売上数量を集計
+    /**
+     * 2026年の月別売上数量を集計
+     *
+     * 削除済みの売上は集計対象から除外する。
+     */
     @Query("""
-    SELECT MONTH(s.saleDateAndTime),
-           SUM(s.quantity)
-    FROM Sale s
-    WHERE s.saleDateAndTime >= :start
-      AND s.saleDateAndTime < :end
-      AND s.deleteFlag = 0
-    GROUP BY MONTH(s.saleDateAndTime)
-    ORDER BY MONTH(s.saleDateAndTime)
-    """)
+        SELECT MONTH(s.saleDateAndTime),
+               SUM(s.quantity)
+        FROM Sale s
+        WHERE s.saleDateAndTime >= :start
+          AND s.saleDateAndTime < :end
+          AND s.deleteFlag = 0
+        GROUP BY MONTH(s.saleDateAndTime)
+        ORDER BY MONTH(s.saleDateAndTime)
+        """)
     List<Object[]> getMonthlySales(
             @Param("start") LocalDateTime start,
             @Param("end") LocalDateTime end
     );
+
+    /**
+     * 売れ筋商品TOP10
+     *
+     * 商品ごとの販売数量を集計し、
+     * 数量が多い順に10商品を取得する。
+     *
+     * 期間指定にも対応。
+     */
+    @Query(value = """
+        SELECT
+            i.ProductID,
+            SUM(s.Quantity) AS TotalQuantity
+        FROM sale s
+        JOIN inventory i
+            ON s.AcceptanceID = i.AcceptanceID
+        WHERE s.SaleDateAndTime >= :start
+          AND s.SaleDateAndTime < :end
+          AND s.DeleteFlag = 0
+        GROUP BY i.ProductID
+        ORDER BY TotalQuantity DESC
+        LIMIT 10
+        """, nativeQuery = true)
+    List<Object[]> getTop10Products(
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
+
+    /**
+     * 死に筋商品ワースト10
+     *
+     * productテーブルを基準にすることで、
+     * 売上0件の商品も集計対象に含める。
+     *
+     * 販売数量が少ない順に10商品を取得する。
+     *
+     * 期間指定にも対応。
+     */
+    @Query(value = """
+        SELECT
+            p.ProductID,
+            COALESCE(SUM(s.Quantity), 0) AS TotalQuantity
+        FROM product p
+        LEFT JOIN inventory i
+            ON p.ProductID = i.ProductID
+        LEFT JOIN sale s
+            ON i.AcceptanceID = s.AcceptanceID
+            AND s.SaleDateAndTime >= :start
+            AND s.SaleDateAndTime < :end
+            AND s.DeleteFlag = 0
+        GROUP BY p.ProductID
+        ORDER BY TotalQuantity ASC, p.ProductID ASC
+        LIMIT 10
+        """, nativeQuery = true)
+    List<Object[]> getWorst10Products(
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
+
 }
