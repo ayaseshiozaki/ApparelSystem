@@ -1,108 +1,225 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>売上集計</title>
-    <link rel="stylesheet" href="../../static/css/03-17-uriage/17-uriagesyuukei.css">
+
+    <link rel="stylesheet"
+          th:href="@{/css/03-17-uriage/17-uriagesyuukei.css}">
+
+    <style>
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sales-table th,
+        .sales-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .sales-table th {
+            background-color: #f5f5f5;
+        }
+
+        .graph-box {
+            margin-top: 30px;
+        }
+
+        .chart-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 8px;
+            height: 300px;
+            padding: 30px 10px 10px;
+            border-bottom: 2px solid #aaa;
+        }
+
+        .chart-item {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .chart-bar {
+            width: 65%;
+            max-width: 50px;
+            background-color: #69a7e8;
+            border-radius: 5px 5px 0 0;
+            min-height: 0;
+        }
+
+        .chart-value {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .chart-label {
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .button-area {
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="container">
 
     <h1>売上集計</h1>
 
+    <!-- 集計期間 -->
     <div class="info-area">
-        <p>期間：2024/05/01 ～ 2024/05/31</p>
-        <p>店舗：名古屋店</p>
+        <p>期間：2026年1月 ～ 2026年12月</p>
+        <p>集計対象：削除されていない売上データ</p>
     </div>
 
+    <!-- 集計情報 -->
     <div class="summary-grid">
+
         <div class="card">
-            <h2>売上金額</h2>
-            <p class="value">¥1,250,000</p>
-            <p class="diff">前月比 +8.2%</p>
+            <h2>集計対象年</h2>
+            <p class="value">2026年</p>
         </div>
 
         <div class="card">
-            <h2>客数</h2>
-            <p class="value">248人</p>
-            <p class="diff">前月比 +5.1%</p>
+            <h2>集計月数</h2>
+            <p class="value">12か月</p>
         </div>
 
         <div class="card">
-            <h2>客単価</h2>
-            <p class="value">¥5,040</p>
-            <p class="diff">前月比 +3.6%</p>
+            <h2>年間販売数量</h2>
+            <p class="value" id="yearTotal">0点</p>
         </div>
 
         <div class="card">
-            <h2>販売点数</h2>
-            <p class="value">312点</p>
-            <p class="diff">前月比 +6.3%</p>
+            <h2>月平均販売数量</h2>
+            <p class="value" id="monthAverage">0点</p>
         </div>
+
     </div>
 
+    <!-- 月別売上グラフ -->
     <div class="graph-box">
-        <h2>売上推移</h2>
-        <div class="graph-placeholder">（グラフ表示エリア）</div>
+
+        <h2>2026年 月別売上数量グラフ</h2>
+
+        <div class="chart-container" id="salesChart">
+        </div>
+
     </div>
 
-    <h2 class="table-title">日別売上一覧</h2>
+    <!-- 月別集計一覧 -->
+    <h2 class="table-title">
+        2026年 月別売上一覧
+    </h2>
 
     <table class="sales-table">
+
         <thead>
-            <tr>
-                <th>日付</th>
-                <th>売上金額</th>
-                <th>客数</th>
-                <th>客単価</th>
-                <th>販売点数</th>
-            </tr>
+        <tr>
+            <th>月</th>
+            <th>売上数量</th>
+        </tr>
         </thead>
+
         <tbody>
-            <tr>
-                <td>5/1（水）</td>
-                <td>¥120,000</td>
-                <td>23人</td>
-                <td>¥5,217</td>
-                <td>28点</td>
-            </tr>
-            <tr>
-                <td>5/2（木）</td>
-                <td>¥132,000</td>
-                <td>25人</td>
-                <td>¥5,280</td>
-                <td>31点</td>
-            </tr>
-            <tr>
-                <td>5/3（金）</td>
-                <td>¥145,000</td>
-                <td>27人</td>
-                <td>¥5,370</td>
-                <td>36点</td>
-            </tr>
-            <tr>
-                <td>5/4（土）</td>
-                <td>¥168,000</td>
-                <td>31人</td>
-                <td>¥5,419</td>
-                <td>40点</td>
-            </tr>
-            <tr>
-                <td>5/5（日）</td>
-                <td>¥156,000</td>
-                <td>30人</td>
-                <td>¥5,200</td>
-                <td>38点</td>
-            </tr>
+
+        <tr th:each="quantity, stat : ${monthlySales}">
+
+            <td th:text="${stat.count} + '月'">
+                1月
+            </td>
+
+            <td th:text="${quantity} + '点'">
+                0点
+            </td>
+
+        </tr>
+
         </tbody>
+
     </table>
 
-    <div class="more-area">
-        <button class="more-btn">もっと見る</button>
+    <!-- 戻るボタン -->
+    <div class="button-area">
+
+        <button type="button"
+                class="back-btn"
+                onclick="location.href='/uriage'">
+            売上管理へ戻る
+        </button>
+
     </div>
 
 </div>
+
+<!-- Javaから渡された12か月の集計データ -->
+<script th:inline="javascript">
+
+    const monthlySales = /*[[${monthlySales}]]*/ [];
+
+    // 年間販売数量
+    const yearTotal = monthlySales.reduce(
+        (sum, value) => sum + Number(value),
+        0
+    );
+
+    // 月平均販売数量
+    const monthAverage = yearTotal / 12;
+
+    document.getElementById("yearTotal").textContent =
+        yearTotal.toLocaleString() + "点";
+
+    document.getElementById("monthAverage").textContent =
+        monthAverage.toFixed(1) + "点";
+
+    // 最大値を取得
+    const maxSales = Math.max(...monthlySales, 1);
+
+    // グラフを表示
+    const chart = document.getElementById("salesChart");
+
+    monthlySales.forEach((quantity, index) => {
+
+        const item = document.createElement("div");
+        item.className = "chart-item";
+
+        const value = document.createElement("div");
+        value.className = "chart-value";
+        value.textContent = quantity;
+
+        const bar = document.createElement("div");
+        bar.className = "chart-bar";
+
+        const height = (quantity / maxSales) * 100;
+        bar.style.height = height + "%";
+
+        const label = document.createElement("div");
+        label.className = "chart-label";
+        label.textContent = (index + 1) + "月";
+
+        item.appendChild(value);
+        item.appendChild(bar);
+        item.appendChild(label);
+
+        chart.appendChild(item);
+    });
+
+</script>
 
 </body>
 </html>

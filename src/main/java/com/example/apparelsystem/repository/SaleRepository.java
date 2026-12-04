@@ -114,4 +114,20 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
             @Param("gender") String gender,
             @Param("paymentMethod") String paymentMethod
     );
+
+    // 2026年の月別売上数量を集計
+    @Query("""
+    SELECT MONTH(s.saleDateAndTime),
+           SUM(s.quantity)
+    FROM Sale s
+    WHERE s.saleDateAndTime >= :start
+      AND s.saleDateAndTime < :end
+      AND s.deleteFlag = 0
+    GROUP BY MONTH(s.saleDateAndTime)
+    ORDER BY MONTH(s.saleDateAndTime)
+    """)
+    List<Object[]> getMonthlySales(
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
 }

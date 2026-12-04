@@ -486,4 +486,37 @@ public class SaleController {
 
         return "03-17-uriage/16-uriage_zyouhou_sakuzyo_kanryou";
     }
+    /**
+     * 2026年の月別売上集計画面
+     */
+    @GetMapping("/summary")
+    public String showSalesSummary(Model model) {
+
+        // 2026年の集計期間
+        LocalDateTime start =
+                LocalDateTime.of(2026, 1, 1, 0, 0);
+
+        LocalDateTime end =
+                LocalDateTime.of(2027, 1, 1, 0, 0);
+
+        // DBから月別集計結果を取得
+        List<Object[]> results =
+                saleRepository.getMonthlySales(start, end);
+
+        // 1月～12月の集計結果を格納
+        long[] monthlySales = new long[12];
+
+        for (Object[] row : results) {
+
+            int month = ((Number) row[0]).intValue();
+            long quantity = ((Number) row[1]).longValue();
+
+            monthlySales[month - 1] = quantity;
+        }
+
+        // HTMLへ渡す
+        model.addAttribute("monthlySales", monthlySales);
+
+        return "03-17-uriage/17-uriagesyuukei";
+    }
 }
