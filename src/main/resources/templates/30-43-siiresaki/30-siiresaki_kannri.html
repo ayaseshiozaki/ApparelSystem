@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <title>情報メニュー</title>
-    <!-- 先頭に / を補ってルート相対で読み込む -->
-    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/30-siiresaki_kannri.css}">
+    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/30-siiresaki_kannri.css(v=2)}">
+    <style>
+        /* 4枚カードを商品メニューと同じ2列×2段に整える */
+        .grid-container {
+            grid-template-columns: repeat(2, 260px);
+        }
+    </style>
 </head>
 <body>
 
-<!-- CSS側の .grid-container に合わせる -->
 <div class="grid-container">
 
-    <!-- ① 情報登録画面へのリンク -->
+    <!-- ① 情報一覧（今回追加） -->
+    <a th:href="@{/suppliers}" style="text-decoration: none; color: inherit;">
+        <div class="grid-card">
+            <div class="white-box">
+                <div style="font-size: 40px; margin-bottom: 10px;">📋</div>
+                <p>情報一覧</p>
+            </div>
+        </div>
+    </a>
+
+    <!-- ② 情報登録 -->
     <a th:href="@{/supplier/register}" style="text-decoration: none; color: inherit;">
         <div class="grid-card">
             <div class="white-box">
@@ -21,21 +35,22 @@
         </div>
     </a>
 
-    <a th:href="@{/supplier/delete/search}" style="text-decoration: none; color: inherit;">
-        <div class="grid-card">
-            <div class="white-box">
-                <div style="font-size: 40px; margin-bottom: 10px;">🗑</div>
-                <p>情報削除</p>
-            </div>
-        </div>
-    </a>
-
-    <!-- ③ 情報修正（検索）画面へのリンク -->
+    <!-- ③ 情報修正 -->
     <a th:href="@{/supplier/search}" style="text-decoration: none; color: inherit;">
         <div class="grid-card">
             <div class="white-box">
                 <div style="font-size: 40px; margin-bottom: 10px;">🧽</div>
                 <p>情報修正</p>
+            </div>
+        </div>
+    </a>
+
+    <!-- ④ 情報削除 -->
+    <a th:href="@{/supplier/delete/search}" style="text-decoration: none; color: inherit;">
+        <div class="grid-card">
+            <div class="white-box">
+                <div style="font-size: 40px; margin-bottom: 10px;">🗑</div>
+                <p>情報削除</p>
             </div>
         </div>
     </a>
