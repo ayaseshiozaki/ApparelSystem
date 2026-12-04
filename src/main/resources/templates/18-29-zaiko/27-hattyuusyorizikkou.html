@@ -2,9 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>発注詳細入力</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/27-hattyuusyorizikkou.css">
+
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/27-hattyuusyorizikkou.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -13,30 +18,57 @@
 
     <form class="form-area">
 
-        <label>発注ID</label>
-        <input type="text" placeholder="発注IDを入力">
+        <label for="orderId">発注ID</label>
+        <input type="text"
+               id="orderId"
+               placeholder="発注IDを入力">
 
-        <label>仕入れ先ID</label>
-        <input type="text" placeholder="仕入れ先IDを入力">
+        <label for="supplierId">仕入れ先ID</label>
+        <input type="text"
+               id="supplierId"
+               placeholder="仕入れ先IDを入力">
 
-        <label>商品ID</label>
-        <input type="text" placeholder="商品IDを入力">
+        <label for="productId">商品ID</label>
+        <input type="text"
+               id="productId"
+               placeholder="商品IDを入力">
 
-        <label>依頼日</label>
-        <input type="date" value="2026-05-29">
+        <label for="requestDate">依頼日</label>
+        <input type="date"
+               id="requestDate"
+               value="2026-05-29">
 
-        <label>納入場所</label>
-        <input type="text" placeholder="納入場所を入力">
+        <label for="deliveryLocation">納入場所</label>
+        <input type="text"
+               id="deliveryLocation"
+               placeholder="納入場所を入力">
 
-        <label>数量</label>
-        <input type="number" placeholder="数量を入力">
+        <label for="quantity">数量</label>
+        <input type="number"
+               id="quantity"
+               placeholder="数量を入力">
 
-        <label>希望納期</label>
-        <input type="date" value="2026-05-29">
+        <label for="desiredDeliveryDate">希望納期</label>
+        <input type="date"
+               id="desiredDeliveryDate"
+               value="2026-05-29">
 
         <div class="button-area">
-            <button class="register-btn" onclick="location.href='28-hattyuusyorikakunin.html'">登録</button>
-            <button class="cancel-btn" onclick="location.href='25-hattyuusyori.html'">キャンセル</button>
+
+            <!-- 発注確認画面（28）へ -->
+            <button type="button"
+                    class="register-btn"
+                    onclick="location.href='/zaiko/hattyuu/kakunin'">
+                登録
+            </button>
+
+            <!-- 発注処理画面（25）へ戻る -->
+            <button type="button"
+                    class="cancel-btn"
+                    onclick="location.href='/zaiko/hattyuu'">
+                キャンセル
+            </button>
+
         </div>
 
     </form>

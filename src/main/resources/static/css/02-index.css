@@ -6,7 +6,7 @@
 
 body {
   font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-  background-color: #fbe6f0;
+  background-color: #e6f4fb;   /* 薄い水色 */
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -20,7 +20,7 @@ body {
 }
 
 .menu-card {
-  background-color: #f6b8d2;
+  background-color: #b8e0f6;   /* 水色 */
   width: 220px;
   aspect-ratio: 1 / 1;
   padding: 20px;
@@ -31,26 +31,31 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.menu-card:hover {
+  background-color: #9fd3f0;   /* ホバー時は少し濃い水色 */
+  transform: translateY(-4px);
 }
 
 .icon-box {
   background-color: #ffffff;
-  width: 100px;
-  height: 100px;
-  margin-bottom: 15px;
+  width: 160px;
+  height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .icon-box img {
-  width: 60px;
-  height: 60px;
+  width: 140px;
+  height: 140px;
   object-fit: contain;
 }
 
 .menu-label {
-  color: #ec4899;
+  color: #0284c7;              /* 水色系の文字色 */
   font-weight: bold;
   font-size: 14px;
 }

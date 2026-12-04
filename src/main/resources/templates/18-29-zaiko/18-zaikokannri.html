@@ -2,9 +2,15 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>在庫管理</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/18-zaikokannri.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/18-zaikokannri.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -12,8 +18,21 @@
     <h1>在庫管理</h1>
 
     <div class="button-area">
-        <button class="menu-btn" onclick="location.href='19-zaikoitiranhyouzi.html'">在庫一覧表示</button>
-        <button class="menu-btn" onclick="location.href='25-hattyuusyori.html'">発注処理</button>
+
+        <!-- 在庫一覧表示（19番） -->
+        <button type="button"
+                class="menu-btn"
+                onclick="location.href='/zaiko/ichiran'">
+            在庫一覧表示
+        </button>
+
+        <!-- 発注処理（25番） -->
+        <button type="button"
+                class="menu-btn"
+                onclick="location.href='/zaiko/hattyuu'">
+            発注処理
+        </button>
+
     </div>
 
 </div>

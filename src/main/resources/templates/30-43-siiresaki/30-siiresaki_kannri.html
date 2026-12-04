@@ -3,55 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <title>情報メニュー</title>
-    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/30-siiresaki_kannri.css(v=2)}">
-    <style>
-        /* 4枚カードを商品メニューと同じ2列×2段に整える */
-        .grid-container {
-            grid-template-columns: repeat(2, 260px);
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/30-siiresaki_kannri.css(v=3)}">
 </head>
 <body>
 
 <div class="grid-container">
 
-    <!-- ① 情報一覧（今回追加） -->
-    <a th:href="@{/suppliers}" style="text-decoration: none; color: inherit;">
-        <div class="grid-card">
-            <div class="white-box">
-                <div style="font-size: 40px; margin-bottom: 10px;">📋</div>
-                <p>情報一覧</p>
-            </div>
+    <!-- ① 情報一覧 -->
+    <a class="grid-card" th:href="@{/suppliers}">
+        <div class="white-box">
+            <img th:src="@{/images/08_JI.png}" alt="情報一覧">
         </div>
     </a>
 
     <!-- ② 情報登録 -->
-    <a th:href="@{/supplier/register}" style="text-decoration: none; color: inherit;">
-        <div class="grid-card">
-            <div class="white-box">
-                <div style="font-size: 40px; margin-bottom: 10px;">⬇</div>
-                <p>情報登録</p>
-            </div>
+    <a class="grid-card" th:href="@{/supplier/register}">
+        <div class="white-box">
+            <img th:src="@{/images/09_JT.png}" alt="情報登録">
         </div>
     </a>
 
     <!-- ③ 情報修正 -->
-    <a th:href="@{/supplier/search}" style="text-decoration: none; color: inherit;">
-        <div class="grid-card">
-            <div class="white-box">
-                <div style="font-size: 40px; margin-bottom: 10px;">🧽</div>
-                <p>情報修正</p>
-            </div>
+    <a class="grid-card" th:href="@{/supplier/search}">
+        <div class="white-box">
+            <img th:src="@{/images/10_JS.png}" alt="情報修正">
         </div>
     </a>
 
     <!-- ④ 情報削除 -->
-    <a th:href="@{/supplier/delete/search}" style="text-decoration: none; color: inherit;">
-        <div class="grid-card">
-            <div class="white-box">
-                <div style="font-size: 40px; margin-bottom: 10px;">🗑</div>
-                <p>情報削除</p>
-            </div>
+    <a class="grid-card" th:href="@{/supplier/delete/search}">
+        <div class="white-box">
+            <img th:src="@{/images/11_JSa.png}" alt="情報削除">
         </div>
     </a>
 

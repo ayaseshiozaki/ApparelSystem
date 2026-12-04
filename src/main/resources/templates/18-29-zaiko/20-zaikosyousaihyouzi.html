@@ -2,9 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>在庫詳細表示</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/20-zaikosyousaihyouzi.css">
+
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/20-zaikosyousaihyouzi.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -14,40 +19,75 @@
     <form>
         <div class="form-grid">
 
-            <label>商品コード</label>
-            <input type="text" placeholder="コード表示" disabled>
+            <label for="productCode">商品コード</label>
+            <input type="text"
+                   id="productCode"
+                   placeholder="コード表示"
+                   disabled>
 
-            <label>商品名</label>
-            <input type="text" placeholder="商品名表示" disabled>
+            <label for="productName">商品名</label>
+            <input type="text"
+                   id="productName"
+                   placeholder="商品名表示"
+                   disabled>
 
-            <label>カテゴリ</label>
-            <select>
+            <label for="category">カテゴリ</label>
+            <select id="category">
                 <option>アイテムの検索</option>
             </select>
 
-            <label>在庫数</label>
-            <input type="text" placeholder="在庫数表示" disabled>
+            <label for="stockQuantity">在庫数</label>
+            <input type="text"
+                   id="stockQuantity"
+                   placeholder="在庫数表示"
+                   disabled>
 
-            <label>単価</label>
-            <input type="text" placeholder="単価表示" disabled>
+            <label for="unitPrice">単価</label>
+            <input type="text"
+                   id="unitPrice"
+                   placeholder="単価表示"
+                   disabled>
 
-            <label>仕入れ先</label>
-            <input type="text" placeholder="仕入れ先表示" disabled>
+            <label for="supplier">仕入れ先</label>
+            <input type="text"
+                   id="supplier"
+                   placeholder="仕入れ先表示"
+                   disabled>
 
-            <label>入荷日</label>
-            <input type="date" value="2026-05-29">
+            <label for="arrivalDate">入荷日</label>
+            <input type="date"
+                   id="arrivalDate"
+                   value="2026-05-29">
 
-            <label>備考</label>
-            <input type="text" placeholder="備考欄">
+            <label for="remarks">備考</label>
+            <input type="text"
+                   id="remarks"
+                   placeholder="備考欄">
 
-            <label>受入ID</label>
-            <input type="text" placeholder="ID表示" disabled>
+            <label for="receiptId">受入ID</label>
+            <input type="text"
+                   id="receiptId"
+                   placeholder="ID表示"
+                   disabled>
 
         </div>
 
         <div class="button-area">
-            <button class="edit-btn" onclick="location.href='21-zaikosyousaisyuusei.html'">修正</button>
-            <button class="back-btn" onclick="location.href='19-zaikoitiranhyouzi.html'">戻る</button>
+
+            <!-- 修正画面（21）へ -->
+            <button type="button"
+                    class="edit-btn"
+                    onclick="location.href='/zaiko/shuusei'">
+                修正
+            </button>
+
+            <!-- 在庫一覧（19）へ戻る -->
+            <button type="button"
+                    class="back-btn"
+                    onclick="location.href='/zaiko/ichiran'">
+                戻る
+            </button>
+
         </div>
 
     </form>

@@ -2,9 +2,14 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>検索結果一覧</title>
-    <link rel="stylesheet" href="../../static/css/18-29-zaiko/26-hattyuusyorikennsakukekka.css">
+
+    <link rel="stylesheet"
+          href="/css/18-29-zaiko/26-hattyuusyorikennsakukekka.css">
 </head>
+
 <body>
 
 <div class="container">
@@ -16,8 +21,21 @@
     </div>
 
     <div class="button-area">
-        <button class="edit-btn" onclick="location.href='27-hattyuusyorizikkou.html'">修正</button>
-        <button class="back-btn" onclick="location.href='18-zaikokannri.html'">戻る</button>
+
+        <!-- 発注処理実行画面（27）へ -->
+        <button type="button"
+                class="edit-btn"
+                onclick="location.href='/zaiko/hattyuu/jikkou'">
+            修正
+        </button>
+
+        <!-- 在庫管理メニュー（18）へ -->
+        <button type="button"
+                class="back-btn"
+                onclick="location.href='/zaiko'">
+            戻る
+        </button>
+
     </div>
 
 </div>
