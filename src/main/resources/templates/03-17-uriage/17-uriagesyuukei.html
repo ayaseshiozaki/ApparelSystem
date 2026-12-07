@@ -16,8 +16,8 @@
 
         body {
             margin: 0;
-            background: #f4f7fb;
-            color: #263445;
+            background: #FFF7FB;
+            color: #7A4C63;
             font-family: "Yu Gothic", "Meiryo", sans-serif;
         }
 
@@ -39,14 +39,14 @@
         .dashboard-header h1 {
             margin: 0;
             font-size: 26px;
-            color: #243b53;
+            color: #E85A9A;
         }
 
         .info-area {
             margin: 0;
             text-align: right;
             font-size: 13px;
-            color: #66788a;
+            color: #7A4C63;
         }
 
         .info-area p {
@@ -65,7 +65,7 @@
             min-width: 0;
             padding: 14px 18px;
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 2px solid #F2C8DA;
             border-radius: 12px;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
             text-align: left;
@@ -74,7 +74,7 @@
         .summary-grid .card h2 {
             margin: 0 0 8px;
             font-size: 13px;
-            color: #64748b;
+            color: #E85A9A;
             font-weight: 600;
         }
 
@@ -82,7 +82,7 @@
             margin: 0;
             font-size: 25px;
             font-weight: bold;
-            color: #2563eb;
+            color: #E85A9A;
         }
 
         /* グラフと月別一覧 */
@@ -96,7 +96,7 @@
         .panel {
             min-width: 0;
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 2px solid #F2C8DA;
             border-radius: 12px;
             padding: 16px;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
@@ -105,7 +105,7 @@
         .panel h2 {
             margin: 0 0 14px;
             font-size: 17px;
-            color: #334155;
+            color: #E85A9A;
         }
 
         /* 月別グラフ */
@@ -128,7 +128,7 @@
 
         .chart-value {
             font-size: 11px;
-            color: #475569;
+            color: #7A4C63;
             height: 20px;
             text-align: center;
         }
@@ -139,13 +139,13 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            border-bottom: 1px solid #cbd5e1;
+            border-bottom: 1px solid #F2C8DA;
         }
 
         .chart-bar {
             width: 65%;
             max-width: 42px;
-            background: linear-gradient(180deg, #60a5fa, #2563eb);
+            background: linear-gradient(180deg, #F6B8D2, #E85A9A);
             border-radius: 5px 5px 0 0;
             transition: height 0.3s;
         }
@@ -153,7 +153,7 @@
         .chart-label {
             font-size: 11px;
             margin-top: 8px;
-            color: #475569;
+            color: #7A4C63;
         }
 
         /* 表 */
@@ -161,23 +161,25 @@
             width: 100%;
             border-collapse: collapse;
             font-size: 13px;
+            box-shadow: none;
         }
 
         .sales-table th,
         .sales-table td {
             padding: 7px 10px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #F2C8DA;
             text-align: center;
+            font-size: 13px;
         }
 
         .sales-table th {
-            background: #f1f5f9;
-            color: #475569;
+            background: #FCE4EF;
+            color: #7A4C63;
             font-weight: 600;
         }
 
         .sales-table tbody tr:hover {
-            background: #f8fafc;
+            background: #FFF7FB;
         }
 
         /* 月別一覧を2列にする */
@@ -205,9 +207,9 @@
         }
 
         .tab-btn {
-            border: 1px solid #cbd5e1;
-            background: #f1f5f9;
-            color: #475569;
+            border: 1px solid #F2C8DA;
+            background: #FCE4EF;
+            color: #7A4C63;
             padding: 10px 18px;
             border-radius: 8px;
             cursor: pointer;
@@ -216,8 +218,8 @@
         }
 
         .tab-btn.active {
-            background: #2563eb;
-            border-color: #2563eb;
+            background: #E85A9A;
+            border-color: #E85A9A;
             color: white;
         }
 
@@ -231,7 +233,7 @@
 
         .ranking-description {
             font-size: 13px;
-            color: #64748b;
+            color: #7A4C63;
             margin: 0 0 12px;
         }
 
@@ -250,13 +252,13 @@
 
         .period-form input {
             padding: 8px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #F2C8DA;
             border-radius: 6px;
         }
 
         .search-btn {
             padding: 9px 20px;
-            background: #2563eb;
+            background: #E85A9A;
             border: none;
             color: white;
             border-radius: 6px;
@@ -272,8 +274,18 @@
             margin-top: 14px;
         }
 
-        .period-result h3 {
-            font-size: 15px;
+        /* ターゲット年代分析 */
+        .target-analysis-table {
+            overflow-x: auto;
+        }
+
+        .target-analysis-table .sales-table {
+            min-width: 750px;
+        }
+
+        .match-rate {
+            font-weight: bold;
+            color: #E85A9A;
         }
 
         /* 戻るボタン */
@@ -284,14 +296,19 @@
 
         .back-btn {
             padding: 10px 22px;
-            background: #64748b;
+            background: #F6B8D2;
             border: none;
-            color: white;
+            color: #7A4C63;
             border-radius: 8px;
             cursor: pointer;
         }
 
-        /* 画面幅が狭い場合 */
+        .back-btn:hover {
+            background: #E85A9A;
+            color: white;
+        }
+
+        /* レスポンシブ */
         @media (max-width: 900px) {
             .monthly-grid {
                 grid-template-columns: 1fr;
@@ -310,10 +327,6 @@
 
             .info-area {
                 text-align: left;
-            }
-
-            .summary-grid {
-                grid-template-columns: repeat(2, 1fr);
             }
 
             .monthly-table-wrap {
@@ -438,12 +451,12 @@
 
     </div>
 
-    <!-- ランキング -->
+    <!-- 商品ランキング -->
     <section class="panel ranking-section">
 
-        <h2>商品ランキング</h2>
+        <h2>商品ランキング・分析</h2>
 
-        <!-- タブ切り替え -->
+        <!-- タブ -->
         <div class="ranking-tabs" role="tablist">
 
             <button type="button"
@@ -468,6 +481,15 @@
                     role="tab"
                     aria-selected="false">
                 年間死に筋ワースト10
+            </button>
+
+            <!-- 新規追加 -->
+            <button type="button"
+                    class="tab-btn"
+                    data-tab="targetAge"
+                    role="tab"
+                    aria-selected="false">
+                ターゲット年代分析
             </button>
 
         </div>
@@ -546,9 +568,7 @@
             <div class="period-result"
                  th:if="${periodTop10 != null}">
 
-                <h3>
-                    指定期間の売れ筋TOP10
-                </h3>
+                <h3>指定期間の売れ筋TOP10</h3>
 
                 <p>
                     <span th:text="${startDate}"></span>
@@ -626,9 +646,89 @@
 
         </div>
 
+        <!-- ターゲット年代分析 -->
+        <div id="targetAge" class="tab-panel">
+
+            <p class="ranking-description">
+                商品ごとの想定販売年代と、
+                実際の購入者年代の一致率を表示しています。
+            </p>
+
+            <div class="target-analysis-table">
+
+                <table class="sales-table">
+
+                    <thead>
+                    <tr>
+                        <th>商品ID</th>
+                        <th>商品名</th>
+                        <th>想定年代</th>
+                        <th>総販売数量</th>
+                        <th>一致数量</th>
+                        <th>一致率</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="product : ${targetAgeMatchRates}">
+
+                        <td th:text="${product[0]}"></td>
+
+                        <td th:text="${product[1]}"></td>
+
+                        <!-- 想定年代を日本語表示 -->
+                        <td th:switch="${product[2]}">
+
+                            <span th:case="'00'">子ども向け</span>
+                            <span th:case="'10'">10代</span>
+                            <span th:case="'1A'">10～20代</span>
+                            <span th:case="'20'">20代</span>
+                            <span th:case="'20代'">20代</span>
+                            <span th:case="'2A'">20～30代</span>
+                            <span th:case="'30'">30代</span>
+                            <span th:case="'3A'">30～40代</span>
+                            <span th:case="'40'">40代</span>
+                            <span th:case="'4A'">40～50代</span>
+                            <span th:case="'50'">50代</span>
+                            <span th:case="'AA'">それ以上</span>
+                            <span th:case="'FF'">指定なし</span>
+                            <span th:case="*"
+                                  th:text="${product[2]}"></span>
+
+                        </td>
+
+                        <td th:text="${product[3]} + '点'"></td>
+
+                        <td th:text="${product[4]} + '点'"></td>
+
+                        <td class="match-rate"
+                            th:text="${product[5]} + '%'"></td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(targetAgeMatchRates)}">
+                        <td colspan="6">
+                            集計データがありません。
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="ranking-description" style="margin-top: 12px;">
+                ※一致率は販売数量を基準に計算しています。
+                年齢指定なしの商品は、現在の集計ルールでは100%一致として扱います。
+            </p>
+
+        </div>
+
     </section>
 
-    <!-- 戻る -->
+    <!-- 戻るボタン -->
     <div class="button-area">
 
         <button type="button"
