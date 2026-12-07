@@ -34,7 +34,7 @@
         <select th:field="*{productID}" required>
             <option th:each="p : ${products}"
                     th:value="${p.productID}"
-                    th:text="|${p.productID} : ${p.productName} [${p.color} / ${p.size}]（仕入れ先：${supplierMap[p.supplierID]}）|">
+                    th:text ="${p.productID + ' : ' + p.productName + ' [' + p.color + ' / ' + p.size + ']（仕入れ先：' + supplierMap[p.supplierID] + '）'}">
             </option>
         </select>
 
