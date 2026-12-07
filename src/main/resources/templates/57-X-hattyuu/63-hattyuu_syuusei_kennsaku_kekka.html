@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>発注検索結果一覧</title>
+    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/35-siiresaki_syuusei_kennsaku_kekka.css(v=2)}">
+    <style>
+        .container {
+            width: 1200px;
+            max-width: 95%;
+        }
+        th, td {
+            font-size: 14px;
+            padding: 10px 12px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>検索結果一覧</h1>
+
+    <div class="result-box" style="overflow-x: auto;">
+        <p th:if="${#lists.isEmpty(ordersList)}">該当する発注データが見つかりませんでした。</p>
+
+        <table th:if="${not #lists.isEmpty(ordersList)}">
+            <thead>
+            <tr>
+                <th>発注ID</th>
+                <th>仕入れ先</th>
+                <th>商品</th>
+                <th>依頼日</th>
+                <th>数量</th>
+                <th>希望納期</th>
+                <th style="text-align: center;">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${ordersList}">
+                <td th:text="${o.orderID}"></td>
+                <td th:text="|${o.supplierID} : ${supplierMap[o.supplierID]}|"></td>
+                <td th:text="|${o.productID} : ${productMap[o.productID]}|"></td>
+                <td th:text="${o.requestDate}"></td>
+                <td th:text="|${o.quantity} 個|"></td>
+                <td th:text="${o.desiredDeliveryDate}"></td>
+                <td style="text-align: center;">
+                    <a th:href="@{/order/edit(id=${o.orderID})}" class="action-btn">修正</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="button-area">
+        <button type="button" class="back-btn" th:onclick="|location.href='@{/order/search}'|">検索条件へ戻る</button>
+    </div>
+</div>
+
+</body>
+</html>

@@ -11,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -97,6 +98,126 @@ public class OrdersController {
         ordersRepository.save(orders);
         model.addAttribute("savedOrderID", orders.getOrderID());
         return "57-X-hattyuu/61-hattyuu_touroku_kanryou";
+    }
+
+    // --- 検索・修正機能（62〜66） ---
+
+    // ① 修正用 検索条件入力画面（62）を表示
+    @GetMapping("/order/search")
+    public String showSearchForm(Model model) {
+        model.addAttribute("suppliers", supplierRepository.findAll());
+        model.addAttribute("products", productRepository.findAll());
+        return "57-X-hattyuu/62-hattyuu_syuusei";
+    }
+
+    // ② 検索結果一覧画面（63）を表示
+    @GetMapping("/order/search/result")
+    public String searchOrders(
+            @RequestParam(name = "orderID", defaultValue = "") String orderID,
+            @RequestParam(name = "supplierID", defaultValue = "") String supplierID,
+            @RequestParam(name = "productID", defaultValue = "") String productID,
+            Model model) {
+
+        List<Orders> searchResults = ordersRepository.searchOrders(orderID, supplierID, productID);
+        model.addAttribute("ordersList", searchResults);
+        model.addAttribute("productMap", createProductNameMap());
+        model.addAttribute("supplierMap", createSupplierNameMap());
+        return "57-X-hattyuu/63-hattyuu_syuusei_kennsaku_kekka";
+    }
+
+    // ③ 発注修正 入力画面（64）を表示
+    @GetMapping("/order/edit")
+    public String showEditForm(@RequestParam("id") String id, Model model) {
+        Orders orders = ordersRepository.findById(id).orElse(new Orders());
+        model.addAttribute("orders", orders);
+        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("supplierMap", createSupplierNameMap());
+        return "57-X-hattyuu/64-hattyuu_syuusei_zikkou";
+    }
+
+    // ④ 発注修正 確認画面（65）を表示
+    @PostMapping("/order/edit/confirm")
+    public String confirmEdit(@ModelAttribute Orders orders, Model model) {
+        Product product = productRepository.findById(orders.getProductID()).orElse(null);
+        String productName = "";
+        String supplierName = "";
+
+        if (product != null) {
+            orders.setSupplierID(product.getSupplierID());
+            productName = product.getProductName() + " [" + product.getColor() + " / " + product.getSize() + "]";
+
+            Supplier supplier = supplierRepository.findById(product.getSupplierID()).orElse(null);
+            if (supplier != null) {
+                supplierName = supplier.getSupplierName();
+            }
+        }
+
+        model.addAttribute("orders", orders);
+        model.addAttribute("productName", productName);
+        model.addAttribute("supplierName", supplierName);
+        return "57-X-hattyuu/65-hattyuu_syuusei_kakunin";
+    }
+
+    // ⑤ 発注修正 完了処理（66）：DBを上書き更新
+    @PostMapping("/order/edit/complete")
+    public String completeEdit(@ModelAttribute Orders orders) {
+        if (orders.getSupplierID() == null || orders.getSupplierID().isEmpty()) {
+            productRepository.findById(orders.getProductID())
+                    .ifPresent(p -> orders.setSupplierID(p.getSupplierID()));
+        }
+        ordersRepository.save(orders);
+        return "57-X-hattyuu/66-hattyuu_syuusei_kanryou";
+    }
+
+    // --- 削除機能（67〜70） ---
+
+    // ① 削除用 検索条件入力画面（67）を表示
+    @GetMapping("/order/delete/search")
+    public String showDeleteSearchForm(Model model) {
+        model.addAttribute("suppliers", supplierRepository.findAll());
+        model.addAttribute("products", productRepository.findAll());
+        return "57-X-hattyuu/67-hattyuu_sakuzyo";
+    }
+
+    // ② 削除用 検索結果一覧画面（68）を表示
+    @GetMapping("/order/delete/search/result")
+    public String searchDeleteOrders(
+            @RequestParam(name = "orderID", defaultValue = "") String orderID,
+            @RequestParam(name = "supplierID", defaultValue = "") String supplierID,
+            @RequestParam(name = "productID", defaultValue = "") String productID,
+            Model model) {
+
+        List<Orders> searchResults = ordersRepository.searchOrders(orderID, supplierID, productID);
+        model.addAttribute("ordersList", searchResults);
+        model.addAttribute("productMap", createProductNameMap());
+        model.addAttribute("supplierMap", createSupplierNameMap());
+        return "57-X-hattyuu/68-hattyuu_sakuzyo_kennsaku_kekka";
+    }
+
+    // ③ 発注削除 確認画面（69）を表示
+    @GetMapping("/order/delete/confirm")
+    public String showDeleteConfirm(@RequestParam("id") String id, Model model) {
+        Orders orders = ordersRepository.findById(id).orElse(null);
+        String productName = "";
+        String supplierName = "";
+
+        if (orders != null) {
+            productName = createProductNameMap().getOrDefault(orders.getProductID(), "");
+            supplierName = createSupplierNameMap().getOrDefault(orders.getSupplierID(), "");
+        }
+
+        model.addAttribute("orders", orders);
+        model.addAttribute("productName", productName);
+        model.addAttribute("supplierName", supplierName);
+        return "57-X-hattyuu/69-hattyuu_sakuzyo_zikkou";
+    }
+
+    // ④ 発注削除 実行処理（70）：DBから削除して完了画面を表示
+    @PostMapping("/order/delete/execute")
+    public String executeDelete(@RequestParam("orderID") String orderID, Model model) {
+        ordersRepository.deleteById(orderID);
+        model.addAttribute("deletedID", orderID);
+        return "57-X-hattyuu/70-hattyuu_sakuzyo_kanryou";
     }
 
     // --- 補助メソッド ---
