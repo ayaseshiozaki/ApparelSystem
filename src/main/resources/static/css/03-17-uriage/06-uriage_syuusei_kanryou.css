@@ -6,12 +6,12 @@
 }
 
 :root{
-    --main:#F6B8D2;
-    --sub:#FCE4EF;
-    --bg:#FFF7FB;
-    --accent:#E85A9A;
-    --border:#F2C8DA;
-    --text:#7A4C63;
+    --main:#B8E0F6;
+    --sub:#E3F3FC;
+    --bg:#F4FAFD;
+    --accent:#0284C7;
+    --border:#BFE0F2;
+    --text:#35566B;
 }
 
 body{
@@ -47,7 +47,7 @@ body{
     height:55px;
     border:none;
     border-radius:10px;
-    background:#F9DBE7;
+    background:#D6ECF9;
     color:var(--text);
     font-size:18px;
     font-weight:bold;

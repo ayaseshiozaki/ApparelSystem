@@ -6,12 +6,12 @@
 }
 
 :root{
-    --main:#F6B8D2;
-    --sub:#FCE4EF;
-    --bg:#FFF7FB;
-    --accent:#E85A9A;
-    --border:#F2C8DA;
-    --text:#7A4C63;
+    --main:#B8E0F6;
+    --sub:#E3F3FC;
+    --bg:#F4FAFD;
+    --accent:#0284C7;
+    --border:#BFE0F2;
+    --text:#35566B;
 }
 
 body{
@@ -140,7 +140,7 @@ h1{
     height:50px;
     border:none;
     border-radius:10px;
-    background:#F9DBE7;
+    background:#D6ECF9;
     color:var(--text);
     font-size:18px;
     font-weight:bold;
@@ -159,8 +159,8 @@ h1{
 
 /* 全体 */
 body {
-    background: #FFF7FB;
-    color: #7A4C63;
+    background: #F4FAFD;
+    color: #35566B;
 }
 
 .container {
@@ -181,7 +181,7 @@ body {
 .dashboard-header h1 {
     margin: 0;
     font-size: 26px;
-    color: #E85A9A;
+    color: #0284C7;
 }
 
 .info-area {
@@ -199,7 +199,7 @@ body {
 
 .summary-grid .card {
     padding: 14px 18px;
-    border: 2px solid #F2C8DA;
+    border: 2px solid #BFE0F2;
     border-radius: 12px;
 }
 
@@ -210,7 +210,7 @@ body {
 
 .summary-grid .card .value {
     font-size: 25px;
-    color: #E85A9A;
+    color: #0284C7;
 }
 
 /* グラフと一覧を横並び */
@@ -224,7 +224,7 @@ body {
 .panel {
     min-width: 0;
     background: white;
-    border: 2px solid #F2C8DA;
+    border: 2px solid #BFE0F2;
     border-radius: 12px;
     padding: 16px;
 }
@@ -232,15 +232,15 @@ body {
 .panel h2 {
     margin-bottom: 14px;
     font-size: 17px;
-    color: #E85A9A;
+    color: #0284C7;
 }
 
 /* 棒グラフ */
 .chart-bar {
     background: linear-gradient(
             180deg,
-            #F6B8D2,
-            #E85A9A
+            #B8E0F6,
+            #0284C7
     );
 }
 
@@ -270,9 +270,9 @@ body {
 }
 
 .tab-btn {
-    background: #FCE4EF;
-    border: 1px solid #F2C8DA;
-    color: #7A4C63;
+    background: #E3F3FC;
+    border: 1px solid #BFE0F2;
+    color: #35566B;
     padding: 10px 18px;
     border-radius: 8px;
     cursor: pointer;
@@ -280,9 +280,9 @@ body {
 }
 
 .tab-btn.active {
-    background: #E85A9A;
+    background: #0284C7;
     color: white;
-    border-color: #E85A9A;
+    border-color: #0284C7;
 }
 
 .tab-panel {
@@ -295,21 +295,21 @@ body {
 
 /* 期間指定 */
 .search-btn {
-    background: #E85A9A;
+    background: #0284C7;
 }
 
 .search-btn:hover {
-    background: #D94687;
+    background: #026AA2;
 }
 
 /* 戻るボタン */
 .back-btn {
-    background: #F6B8D2;
-    color: #7A4C63;
+    background: #B8E0F6;
+    color: #35566B;
 }
 
 .back-btn:hover {
-    background: #E85A9A;
+    background: #0284C7;
     color: white;
 }
 
