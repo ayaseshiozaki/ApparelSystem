@@ -1,4 +1,3 @@
-
 /* --------------------
    共通
 -------------------- */
@@ -9,12 +8,12 @@
 }
 
 :root {
-    --main-color: #F6B8D2;
-    --sub-color: #FCE4EF;
-    --bg-color: #FFF7FB;
-    --accent-color: #E85A9A;
-    --border-color: #F2C8DA;
-    --text-color: #7A4C63;
+    --main-color: #B8E0F6;
+    --sub-color: #E3F3FC;
+    --bg-color: #F4FAFD;
+    --accent-color: #0284C7;
+    --border-color: #BFE0F2;
+    --text-color: #35566B;
 }
 
 body {
@@ -104,7 +103,7 @@ h1 {
    削除ボタン
 -------------------- */
 .result-box .btn-delete {
-    background: #f08fb6;
+    background: #4BA3D9;
     color: white;
     border: none;
     border-radius: 5px;
@@ -134,7 +133,7 @@ h1 {
 }
 
 .btn-back {
-    background: #f9dbe7;
+    background: #D6ECF9;
     color: var(--text-color);
 }
 

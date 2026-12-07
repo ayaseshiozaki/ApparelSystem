@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>発注登録完了</title>
+    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/33-siiresaki_touroku_kanryou.css(v=2)}">
+</head>
+<body>
+
+<div class="container">
+    <h1>発注登録完了</h1>
+
+    <p class="message">
+        新規発注を確定しました<br>
+        <span style="font-size: 18px; color: var(--text);">（発注ID：<span th:text="${savedOrderID}"></span>）</span>
+    </p>
+
+    <div class="button-area" style="gap: 20px;">
+        <button type="button" class="back-btn" th:onclick="|location.href='@{/orders}'|">発注一覧を見る</button>
+        <button type="button" class="back-btn" th:onclick="|location.href='@{/order/register}'|">続けて発注する</button>
+    </div>
+</div>
+
+</body>
+</html>

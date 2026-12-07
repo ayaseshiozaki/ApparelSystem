@@ -8,12 +8,12 @@
 }
 
 :root{
-    --main-color: #F6B8D2;
-    --sub-color: #FCE4EF;
-    --bg-color: #FFF7FB;
-    --accent-color: #E85A9A;
-    --border-color: #F2C8DA;
-    --text-color: #7A4C63;
+    --main-color: #B8E0F6;
+    --sub-color: #E3F3FC;
+    --bg-color: #F4FAFD;
+    --accent-color: #0284C7;
+    --border-color: #BFE0F2;
+    --text-color: #35566B;
 }
 
 body{
@@ -65,7 +65,7 @@ h1{
 .menu-card:hover{
     background: var(--main-color);
     transform: translateY(-6px);
-    box-shadow: 0 8px 20px rgba(232,90,154,.25);
+    box-shadow: 0 8px 20px rgba(2,132,199,.25);
 }
 
 /* --------------------
@@ -154,11 +154,11 @@ td{
 }
 
 tr:nth-child(even){
-    background: #FFF4F8;
+    background: #F0F8FD;
 }
 
 tr:hover{
-    background: #FFEAF3;
+    background: #E3F3FC;
 }
 
 /* --------------------
@@ -238,7 +238,7 @@ tr:hover{
     transition: .3s;
 }
 .btn-back{
-    background: #F9DBE7;
+    background: #D6ECF9;
 }
 
 .btn-register:hover,
