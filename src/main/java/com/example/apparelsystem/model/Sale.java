@@ -90,15 +90,13 @@ public class Sale {
     )
     private Integer deleteFlag = 0;
 
-
-    /*
+    /**
      * JPAで必要な引数なしコンストラクタ
      */
     public Sale() {
     }
 
-
-    /*
+    /**
      * CSVからSaleを作成するときに使用するコンストラクタ
      */
     public Sale(
@@ -122,10 +120,9 @@ public class Sale {
         this.contactPerson = contactPerson;
         this.paymentMethod = paymentMethod;
 
-        // 新規登録時は「削除されていない」状態
+        // 新規登録時は削除されていない状態
         this.deleteFlag = 0;
     }
-
 
     public String getSaleID() {
         return saleID;
@@ -135,7 +132,6 @@ public class Sale {
         this.saleID = saleID;
     }
 
-
     public String getLineID() {
         return lineID;
     }
@@ -143,7 +139,6 @@ public class Sale {
     public void setLineID(String lineID) {
         this.lineID = lineID;
     }
-
 
     public String getAcceptanceID() {
         return acceptanceID;
@@ -153,17 +148,13 @@ public class Sale {
         this.acceptanceID = acceptanceID;
     }
 
-
     public LocalDateTime getSaleDateAndTime() {
         return saleDateAndTime;
     }
 
-    public void setSaleDateAndTime(
-            LocalDateTime saleDateAndTime
-    ) {
+    public void setSaleDateAndTime(LocalDateTime saleDateAndTime) {
         this.saleDateAndTime = saleDateAndTime;
     }
-
 
     public Integer getQuantity() {
         return quantity;
@@ -173,58 +164,43 @@ public class Sale {
         this.quantity = quantity;
     }
 
-
     public String getBuyersAgeGroup() {
         return buyersAgeGroup;
     }
 
-    public void setBuyersAgeGroup(
-            String buyersAgeGroup
-    ) {
+    public void setBuyersAgeGroup(String buyersAgeGroup) {
         this.buyersAgeGroup = buyersAgeGroup;
     }
-
 
     public String getBuyersGender() {
         return buyersGender;
     }
 
-    public void setBuyersGender(
-            String buyersGender
-    ) {
+    public void setBuyersGender(String buyersGender) {
         this.buyersGender = buyersGender;
     }
-
 
     public Integer getContactPerson() {
         return contactPerson;
     }
 
-    public void setContactPerson(
-            Integer contactPerson
-    ) {
+    public void setContactPerson(Integer contactPerson) {
         this.contactPerson = contactPerson;
     }
-
 
     public String getPaymentMethod() {
         return paymentMethod;
     }
 
-    public void setPaymentMethod(
-            String paymentMethod
-    ) {
+    public void setPaymentMethod(String paymentMethod) {
         this.paymentMethod = paymentMethod;
     }
-
 
     public Integer getDeleteFlag() {
         return deleteFlag;
     }
 
-    public void setDeleteFlag(
-            Integer deleteFlag
-    ) {
+    public void setDeleteFlag(Integer deleteFlag) {
         this.deleteFlag = deleteFlag;
     }
 }

@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>商品一覧</title>
-    <!-- 仕入れ先検索結果の幅広テーブルCSSを再利用 -->
-    <link rel="stylesheet" th:href="@{/css/30-43-siiresaki/35-siiresaki_syuusei_kennsaku_kekka.css(v=2)}">
+
+    <!-- 既存CSSを維持 -->
+    <link rel="stylesheet"
+          th:href="@{/css/30-43-siiresaki/35-siiresaki_syuusei_kennsaku_kekka.css(v=2)}">
+
     <style>
-        /* 商品はカラム数（10列）が多いため、コンテナ幅をさらに広めに確保 */
         .container {
             width: 1200px;
             max-width: 95%;
         }
+
         th, td {
             font-size: 14px;
             padding: 10px;
@@ -18,15 +22,21 @@
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
+
     <h1>商品一覧</h1>
 
     <div class="result-box" style="overflow-x: auto;">
-        <p th:if="${#lists.isEmpty(products)}">登録されている商品がありません。</p>
+
+        <p th:if="${#lists.isEmpty(products)}">
+            登録されている商品がありません。
+        </p>
 
         <table th:if="${not #lists.isEmpty(products)}">
+
             <thead>
             <tr>
                 <th>商品ID</th>
@@ -41,27 +51,107 @@
                 <th>仕入れ単価</th>
             </tr>
             </thead>
+
             <tbody>
+
             <tr th:each="product : ${products}">
+
                 <td th:text="${product.productID}"></td>
+
                 <td th:text="${product.supplierID}"></td>
+
                 <td th:text="${product.productRegistrationDate}"></td>
+
                 <td th:text="${product.productName}"></td>
+
                 <td th:text="${product.itemCategory}"></td>
+
                 <td th:text="${product.color}"></td>
+
                 <td th:text="${product.size}"></td>
-                <td th:text="${product.gender}"></td>
-                <td th:text="${product.targetSalesAgeGroup}"></td>
-                <td th:text="${product.purchasePrice != null ? product.purchasePrice + ' 円' : ''}"></td>
+
+                <!-- 性別を日本語表示 -->
+                <td th:switch="${product.gender}">
+
+                    <span th:case="'M'">男性向け</span>
+
+                    <span th:case="'F'">女性向け</span>
+
+                    <span th:case="'U'">ユニセックス</span>
+
+                    <span th:case="'ユニセックス'">ユニセックス</span>
+
+                    <span th:case="*"
+                          th:text="${product.gender}">
+                    </span>
+
+                </td>
+
+                <!-- 対象年齢を日本語表示 -->
+                <td th:switch="${product.targetSalesAgeGroup}">
+
+                    <span th:case="'00'">子ども向け</span>
+
+                    <span th:case="'10'">10代</span>
+
+                    <span th:case="'1A'">10～20代</span>
+
+                    <span th:case="'20'">20代</span>
+
+                    <span th:case="'20代'">20代</span>
+
+                    <span th:case="'2A'">20～30代</span>
+
+                    <span th:case="'30'">30代</span>
+
+                    <span th:case="'3A'">30～40代</span>
+
+                    <span th:case="'40'">40代</span>
+
+                    <span th:case="'4A'">40～50代</span>
+
+                    <span th:case="'50'">50代</span>
+
+                    <span th:case="'AA'">それ以上</span>
+
+                    <span th:case="'FF'">年齢指定なし</span>
+
+                    <!-- 未登録のコードは元の値を表示 -->
+                    <span th:case="*"
+                          th:text="${product.targetSalesAgeGroup}">
+                    </span>
+
+                </td>
+
+                <!-- 仕入れ単価 -->
+                <td th:text="${product.purchasePrice != null ? product.purchasePrice + ' 円' : ''}">
+                </td>
+
             </tr>
+
             </tbody>
+
         </table>
+
     </div>
 
     <div class="button-area" style="gap: 20px;">
-        <button type="button" class="back-btn" th:onclick="|location.href='@{/product/menu}'|">メニューへ戻る</button>
-        <button type="button" class="back-btn" style="background: var(--main);" th:onclick="|location.href='@{/product/register}'|">新規商品を登録</button>
+
+        <button type="button"
+                class="back-btn"
+                th:onclick="|location.href='@{/product/menu}'|">
+            メニューへ戻る
+        </button>
+
+        <button type="button"
+                class="back-btn"
+                style="background: var(--main);"
+                th:onclick="|location.href='@{/product/register}'|">
+            新規商品を登録
+        </button>
+
     </div>
+
 </div>
 
 </body>

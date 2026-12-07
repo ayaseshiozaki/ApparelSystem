@@ -130,9 +130,8 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
     );
 
     /**
-     * 2026年の月別売上数量を集計
-     *
-     * 削除済みの売上は集計対象から除外する。
+     * 月別売上数量を集計
+     * 削除済みの売上は除外する
      */
     @Query("""
         SELECT MONTH(s.saleDateAndTime),
@@ -151,11 +150,7 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
 
     /**
      * 売れ筋商品TOP10
-     *
-     * 商品ごとの販売数量を集計し、
-     * 数量が多い順に10商品を取得する。
-     *
-     * 期間指定にも対応。
+     * 期間指定にも対応
      */
     @Query(value = """
         SELECT
@@ -178,13 +173,8 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
 
     /**
      * 死に筋商品ワースト10
-     *
-     * productテーブルを基準にすることで、
-     * 売上0件の商品も集計対象に含める。
-     *
-     * 販売数量が少ない順に10商品を取得する。
-     *
-     * 期間指定にも対応。
+     * 売上0件の商品も含める
+     * 期間指定にも対応
      */
     @Query(value = """
         SELECT
@@ -203,6 +193,112 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
         LIMIT 10
         """, nativeQuery = true)
     List<Object[]> getWorst10Products(
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
+
+    /**
+     * 独自集計①
+     * 販売対象年代と実際の購入者年代の一致率
+     *
+     * 2026年など指定期間の売上を集計する。
+     *
+     * 戻り値：
+     * [0] 商品ID
+     * [1] 商品名
+     * [2] 想定年代コード
+     * [3] 総販売数量
+     * [4] 一致数量
+     * [5] 一致率（%）
+     */
+    @Query(value = """
+        SELECT
+            t.ProductID,
+            t.productName,
+            t.targetSalesAgeGroup,
+            t.TotalQuantity,
+            t.MatchedQuantity,
+
+            ROUND(
+                t.MatchedQuantity * 100.0 /
+                NULLIF(t.TotalQuantity, 0),
+                1
+            ) AS MatchRate
+
+        FROM (
+            SELECT
+                p.ProductID,
+                p.productName,
+                p.targetSalesAgeGroup,
+
+                SUM(s.Quantity) AS TotalQuantity,
+
+                SUM(
+                    CASE
+                        WHEN p.targetSalesAgeGroup = '10'
+                             AND s.BuyersAgeGroup = '1'
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup IN ('20', '20代')
+                             AND s.BuyersAgeGroup = '2'
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = '30'
+                             AND s.BuyersAgeGroup = '3'
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = '40'
+                             AND s.BuyersAgeGroup = '4'
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = '50'
+                             AND s.BuyersAgeGroup = '5'
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = '1A'
+                             AND s.BuyersAgeGroup IN ('1', '2')
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = '2A'
+                             AND s.BuyersAgeGroup IN ('2', '3')
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = '3A'
+                             AND s.BuyersAgeGroup IN ('3', '4')
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = '4A'
+                             AND s.BuyersAgeGroup IN ('4', '5')
+                        THEN s.Quantity
+
+                        WHEN p.targetSalesAgeGroup = 'FF'
+                        THEN s.Quantity
+
+                        ELSE 0
+                    END
+                ) AS MatchedQuantity
+
+            FROM sale s
+
+            JOIN inventory i
+                ON s.AcceptanceID = i.AcceptanceID
+
+            JOIN product p
+                ON i.ProductID = p.ProductID
+
+            WHERE s.DeleteFlag = 0
+              AND s.SaleDateAndTime >= :start
+              AND s.SaleDateAndTime < :end
+
+            GROUP BY
+                p.ProductID,
+                p.productName,
+                p.targetSalesAgeGroup
+        ) t
+
+        ORDER BY t.ProductID
+        """, nativeQuery = true)
+    List<Object[]> getTargetAgeMatchRates(
             @Param("start") LocalDateTime start,
             @Param("end") LocalDateTime end
     );

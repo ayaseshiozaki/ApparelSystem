@@ -6,12 +6,12 @@
 }
 
 :root{
-    --main:#F6B8D2;
-    --sub:#FCE4EF;
-    --bg:#FFF7FB;
-    --accent:#E85A9A;
-    --border:#F2C8DA;
-    --text:#7A4C63;
+    --main:#B8E0F6;
+    --sub:#E3F3FC;
+    --bg:#F4FAFD;
+    --accent:#0284C7;
+    --border:#BFE0F2;
+    --text:#35566B;
 }
 
 body{
@@ -40,7 +40,7 @@ h1{
     background: white;
     border: 2px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(246, 184, 210, 0.25);
+    box-shadow: 0 4px 15px rgba(184, 224, 246, 0.25);
     padding: 25px 30px;
     margin-bottom: 40px;
 }
@@ -105,7 +105,7 @@ th {
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
-    background: #FCE4EF;
+    background: #E3F3FC;
     color: var(--text);
     transition: .2s;
 }

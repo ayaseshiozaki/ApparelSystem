@@ -5,7 +5,7 @@
 }
 body {
   font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-  background-color: #fbe6f0;
+  background-color: #e6f4fb;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -22,20 +22,20 @@ body {
 .page-title {
   font-size: 16px;
   font-weight: bold;
-  color: #ec4899;
+  color: #0284c7;
   margin-bottom: 10px;
 }
 /* 完了メッセージ */
 .complete-message {
   font-size: 16px;
-  color: #ec4899;
+  color: #0284c7;
   font-weight: bold;
 }
 /* メニューへ戻るボタン */
 .btn-menu {
-  background-color: #f9d0e3;
-  color: #ec4899;
-  border: 1.5px solid #ec4899;
+  background-color: #d6ecf9;
+  color: #0284c7;
+  border: 1.5px solid #0284c7;
   padding: 10px 30px;
   font-size: 14px;
   font-weight: bold;
