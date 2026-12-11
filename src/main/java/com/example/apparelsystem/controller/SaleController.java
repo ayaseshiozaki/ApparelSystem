@@ -484,8 +484,8 @@ public class SaleController {
     /**
      * 2026年の売上集計画面
      *
-     * 月別売上数量・売れ筋TOP10・死に筋ワースト10・
-     * 年代ターゲット一致率を表示する。
+     * 月別販売数量・月別売上金額・売れ筋TOP10・
+     * 死に筋ワースト10・年代ターゲット一致率を表示する。
      */
     @GetMapping("/summary")
     public String showSalesSummary(Model model) {
@@ -518,7 +518,43 @@ public class SaleController {
                 monthlySales
         );
 
-        // ② 売れ筋商品TOP10を取得
+        // ② 月別売上金額を取得
+        List<Object[]> amountResults =
+                saleRepository.getMonthlySalesAmount(start, end);
+
+        // 1月～12月の売上金額
+        long[] monthlyAmounts = new long[12];
+
+        for (Object[] row : amountResults) {
+
+            int month = ((Number) row[0]).intValue();
+
+            long amount = row[1] == null
+                    ? 0L
+                    : ((Number) row[1]).longValue();
+
+            monthlyAmounts[month - 1] = amount;
+        }
+
+        // 月別売上金額をHTMLへ渡す
+        model.addAttribute(
+                "monthlyAmounts",
+                monthlyAmounts
+        );
+
+        // 年間売上金額
+        long yearlyAmount = 0L;
+
+        for (long amount : monthlyAmounts) {
+            yearlyAmount += amount;
+        }
+
+        model.addAttribute(
+                "yearlyAmount",
+                yearlyAmount
+        );
+
+        // ③ 売れ筋商品TOP10を取得
         List<Object[]> top10Products =
                 saleRepository.getTop10Products(start, end);
 
@@ -527,7 +563,7 @@ public class SaleController {
                 top10Products
         );
 
-        // ③ 死に筋商品ワースト10を取得
+        // ④ 死に筋商品ワースト10を取得
         List<Object[]> worst10Products =
                 saleRepository.getWorst10Products(start, end);
 
@@ -536,7 +572,7 @@ public class SaleController {
                 worst10Products
         );
 
-        // ④ 販売対象年代と実際の購入者年代の一致率を取得
+        // ⑤ 販売対象年代と実際の購入者年代の一致率
         List<Object[]> targetAgeMatchRates =
                 saleRepository.getTargetAgeMatchRates(start, end);
 
@@ -545,7 +581,7 @@ public class SaleController {
                 targetAgeMatchRates
         );
 
-        // ⑤ 売上集計画面を表示
+        // ⑥ 売上集計画面を表示
         return "03-17-uriage/17-uriagesyuukei";
     }
 
@@ -591,6 +627,51 @@ public class SaleController {
         model.addAttribute("endDate", endDate);
 
         // 月別集計・年間ランキングも表示する
+        return showSalesSummary(model);
+    }
+
+    /**
+     * 期間指定の死に筋商品ワースト10
+     */
+    @GetMapping("/worst10-period")
+    public String showWorst10ByPeriod(
+            @RequestParam("worstStartDate") String worstStartDate,
+            @RequestParam("worstEndDate") String worstEndDate,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
+        // 開始日と終了日を変換
+        LocalDate start = LocalDate.parse(worstStartDate);
+        LocalDate end = LocalDate.parse(worstEndDate);
+
+        // 日付の前後関係を確認
+        if (start.isAfter(end)) {
+
+            redirectAttributes.addFlashAttribute(
+                    "worstErrorMessage",
+                    "開始日は終了日以前の日付を指定してください。"
+            );
+
+            return "redirect:/sales/summary";
+        }
+
+        // 開始日の0時から終了日の翌日0時まで
+        LocalDateTime startDateTime = start.atStartOfDay();
+        LocalDateTime endDateTime = end.plusDays(1).atStartOfDay();
+
+        // 指定期間の死に筋ワースト10を取得
+        List<Object[]> periodWorst10 =
+                saleRepository.getWorst10Products(
+                        startDateTime,
+                        endDateTime
+                );
+
+        // HTMLへ渡す
+        model.addAttribute("periodWorst10", periodWorst10);
+        model.addAttribute("worstStartDate", start);
+        model.addAttribute("worstEndDate", end);
+
+        // 既存の月別集計やランキングも表示する
         return showSalesSummary(model);
     }
 }

@@ -149,20 +149,68 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
     );
 
     /**
-     * 売れ筋商品TOP10
-     * 期間指定にも対応
+     * 月別売上金額を集計
+     *
+     * sale.Quantity × inventory.SellingPrice
+     * を月ごとに合計する。
+     *
+     * 削除済みの売上は除外する。
+     *
+     * 戻り値：
+     * [0] 月（1～12）
+     * [1] 売上金額
      */
     @Query(value = """
         SELECT
-            i.ProductID,
-            SUM(s.Quantity) AS TotalQuantity
+            MONTH(s.SaleDateAndTime) AS SaleMonth,
+            SUM(s.Quantity * i.SellingPrice) AS TotalAmount
         FROM sale s
         JOIN inventory i
             ON s.AcceptanceID = i.AcceptanceID
         WHERE s.SaleDateAndTime >= :start
           AND s.SaleDateAndTime < :end
           AND s.DeleteFlag = 0
-        GROUP BY i.ProductID
+        GROUP BY MONTH(s.SaleDateAndTime)
+        ORDER BY SaleMonth
+        """, nativeQuery = true)
+    List<Object[]> getMonthlySalesAmount(
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
+
+    /**
+     * 売れ筋商品TOP10
+     *
+     * 商品ID・商品名・色・サイズ・販売数量を取得
+     * 期間指定にも対応
+     *
+     * 戻り値：
+     * [0] 商品ID
+     * [1] 商品名
+     * [2] 色
+     * [3] サイズ
+     * [4] 販売数量
+     */
+    @Query(value = """
+        SELECT
+            i.ProductID,
+            p.productName,
+            p.color,
+            p.size,
+            SUM(s.Quantity) AS TotalQuantity
+        FROM sale s
+        JOIN inventory i
+            ON s.AcceptanceID = i.AcceptanceID
+        JOIN product p
+            ON i.ProductID = p.ProductID
+        WHERE s.SaleDateAndTime >= :start
+          AND s.SaleDateAndTime < :end
+          AND s.DeleteFlag = 0
+        GROUP BY
+            i.ProductID,
+            p.productName,
+            p.color,
+            p.size
         ORDER BY TotalQuantity DESC
         LIMIT 10
         """, nativeQuery = true)
@@ -173,12 +221,24 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
 
     /**
      * 死に筋商品ワースト10
+     *
+     * 商品ID・商品名・色・サイズ・販売数量を取得
      * 売上0件の商品も含める
      * 期間指定にも対応
+     *
+     * 戻り値：
+     * [0] 商品ID
+     * [1] 商品名
+     * [2] 色
+     * [3] サイズ
+     * [4] 販売数量
      */
     @Query(value = """
         SELECT
             p.ProductID,
+            p.productName,
+            p.color,
+            p.size,
             COALESCE(SUM(s.Quantity), 0) AS TotalQuantity
         FROM product p
         LEFT JOIN inventory i
@@ -188,7 +248,11 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
             AND s.SaleDateAndTime >= :start
             AND s.SaleDateAndTime < :end
             AND s.DeleteFlag = 0
-        GROUP BY p.ProductID
+        GROUP BY
+            p.ProductID,
+            p.productName,
+            p.color,
+            p.size
         ORDER BY TotalQuantity ASC, p.ProductID ASC
         LIMIT 10
         """, nativeQuery = true)
@@ -200,8 +264,6 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
     /**
      * 独自集計①
      * 販売対象年代と実際の購入者年代の一致率
-     *
-     * 2026年など指定期間の売上を集計する。
      *
      * 戻り値：
      * [0] 商品ID
