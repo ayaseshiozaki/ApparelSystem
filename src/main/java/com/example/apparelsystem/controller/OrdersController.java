@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -212,12 +213,30 @@ public class OrdersController {
         return "57-X-hattyuu/69-hattyuu_sakuzyo_zikkou";
     }
 
-    // ④ 発注削除 実行処理（70）：DBから削除して完了画面を表示
+    // ④ 発注削除 実行処理（70）：DBから削除して完了画面を表示（制約エラー対策あり）
     @PostMapping("/order/delete/execute")
     public String executeDelete(@RequestParam("orderID") String orderID, Model model) {
-        ordersRepository.deleteById(orderID);
-        model.addAttribute("deletedID", orderID);
-        return "57-X-hattyuu/70-hattyuu_sakuzyo_kanryou";
+        try {
+            ordersRepository.deleteById(orderID);
+            model.addAttribute("deletedID", orderID);
+            return "57-X-hattyuu/70-hattyuu_sakuzyo_kanryou";
+        } catch (DataIntegrityViolationException e) {
+            // 外部キー制約（在庫テーブルで参照中など）で削除できない場合、確認画面へ戻す
+            Orders orders = ordersRepository.findById(orderID).orElse(null);
+            String productName = "";
+            String supplierName = "";
+
+            if (orders != null) {
+                productName = createProductNameMap().getOrDefault(orders.getProductID(), "");
+                supplierName = createSupplierNameMap().getOrDefault(orders.getSupplierID(), "");
+            }
+
+            model.addAttribute("orders", orders);
+            model.addAttribute("productName", productName);
+            model.addAttribute("supplierName", supplierName);
+            model.addAttribute("errorMessage", "この発注データ（" + orderID + "）は在庫データと紐づいているため削除できません。");
+            return "57-X-hattyuu/69-hattyuu_sakuzyo_zikkou";
+        }
     }
 
     // --- 補助メソッド ---

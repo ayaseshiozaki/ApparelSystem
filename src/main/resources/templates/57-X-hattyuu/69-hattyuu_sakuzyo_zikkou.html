@@ -10,6 +10,12 @@
 <div class="container">
   <h1>発注情報 削除確認</h1>
 
+  <!-- 外部キー制約エラー時のメッセージ表示 -->
+  <div th:if="${errorMessage}"
+       style="background-color: #ffe6e6; color: #cc0000; border: 1px solid #ff9999; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; text-align: center;">
+    <p th:text="${errorMessage}" style="margin: 0;"></p>
+  </div>
+
   <form th:action="@{/order/delete/execute}" method="post">
     <input type="hidden" name="orderID" th:value="${orders.orderID}">
 
@@ -32,12 +38,16 @@
       <label>希望納期</label>
       <p class="value" th:text="${orders.desiredDeliveryDate}"></p>
 
-      <p class="confirm-text">この発注情報を削除します。よろしいですか？</p>
+      <!-- エラーがない時だけ確認メッセージを表示 -->
+      <p class="confirm-text" th:if="${errorMessage == null}">この発注情報を削除します。よろしいですか？</p>
 
       <div class="button-area">
-        <button type="submit" class="delete-btn">削除実行</button>
-        <button type="button" class="cancel-btn" onclick="history.back()">戻る</button>
+        <!-- エラーがない時だけ「削除実行」ボタンを表示 -->
+        <button type="submit" class="delete-btn" th:if="${errorMessage == null}">削除実行</button>
+        <!-- 履歴戻りではなく、一発で検索画面へ戻る -->
+        <button type="button" class="cancel-btn" th:onclick="|location.href='@{/order/delete/search}'|">検索画面へ戻る</button>
       </div>
+
     </div>
   </form>
 </div>
