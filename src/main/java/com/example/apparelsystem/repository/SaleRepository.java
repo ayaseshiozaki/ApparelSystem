@@ -365,4 +365,49 @@ public interface SaleRepository extends JpaRepository<Sale, String> {
             @Param("end") LocalDateTime end
     );
 
+    /**
+     * 独自集計②
+     * 時間帯別売上分析
+     *
+     * 戻り値：
+     * [0] 時間帯（0～6）
+     * [1] 売上件数
+     * [2] 販売数量
+     * [3] 売上金額
+     */
+    @Query(value = """
+    SELECT
+        CASE
+            WHEN HOUR(s.SaleDateAndTime) BETWEEN 0 AND 5 THEN 0
+            WHEN HOUR(s.SaleDateAndTime) BETWEEN 6 AND 8 THEN 1
+            WHEN HOUR(s.SaleDateAndTime) BETWEEN 9 AND 11 THEN 2
+            WHEN HOUR(s.SaleDateAndTime) BETWEEN 12 AND 14 THEN 3
+            WHEN HOUR(s.SaleDateAndTime) BETWEEN 15 AND 17 THEN 4
+            WHEN HOUR(s.SaleDateAndTime) BETWEEN 18 AND 20 THEN 5
+            ELSE 6
+        END AS TimeSlot,
+
+        COUNT(*) AS SaleCount,
+
+        COALESCE(SUM(s.Quantity), 0) AS TotalQuantity,
+
+        COALESCE(SUM(s.Quantity * i.SellingPrice), 0) AS TotalAmount
+
+    FROM sale s
+
+    JOIN inventory i
+        ON s.AcceptanceID = i.AcceptanceID
+
+    WHERE s.SaleDateAndTime >= :start
+      AND s.SaleDateAndTime < :end
+      AND s.DeleteFlag = 0
+
+    GROUP BY TimeSlot
+    ORDER BY TimeSlot
+    """, nativeQuery = true)
+    List<Object[]> getSalesByTimeSlot(
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
+
 }
