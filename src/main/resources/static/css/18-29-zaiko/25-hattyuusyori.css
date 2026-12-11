@@ -1,78 +1,26 @@
-/* 共通 */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 25 発注処理（base2.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* コンテナ */
 .container{
     width:1100px;
     margin:40px auto;
+    text-align:left;
 }
 
-/* タイトル */
 h1{
-    text-align:center;
-    color:var(--accent);
-    font-size:34px;
     margin-bottom:40px;
 }
 
 /* 発注情報枠 */
 .info-box{
-    background:white;
-    border:2px solid var(--border);
-    border-radius:12px;
     padding:20px 30px;
     margin-bottom:40px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
     font-size:18px;
 }
 
-/* テーブルタイトル */
 .table-title{
     color:var(--accent);
     margin-bottom:20px;
     font-size:24px;
-}
-
-/* 発注テーブル */
-.order-table{
-    width:100%;
-    border-collapse:collapse;
-    background:white;
-    border-radius:12px;
-    overflow:hidden;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-}
-
-.order-table th{
-    background:var(--main);
-    padding:12px;
-    font-size:16px;
-    color:var(--text);
-}
-
-.order-table td{
-    padding:12px;
-    border-bottom:1px solid var(--border);
-    font-size:16px;
 }
 
 /* 合計金額 */
@@ -83,27 +31,20 @@ h1{
     font-weight:bold;
 }
 
-/* ボタン */
+/* ボタン（このページの確認ボタンだけ大きく水色系） */
 .button-area{
-    text-align:center;
     margin-top:40px;
 }
 
-.confirm-btn{
+.button-area .confirm-btn{
     width:260px;
     height:60px;
-    border:none;
-    border-radius:10px;
-    background:#D6ECF9;
+    background:var(--back);
     color:var(--text);
     font-size:20px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
 }
 
-.confirm-btn:hover{
-    transform:translateY(-3px);
+.button-area .confirm-btn:hover{
     background:var(--accent);
-    color:white;
+    color:#fff;
 }

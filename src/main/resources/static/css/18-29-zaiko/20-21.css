@@ -1,0 +1,11 @@
+/* 20 在庫詳細表示（base2.css の後に読み込む） */
+
+.container{
+    width:900px;
+    text-align:left;
+}
+
+.button-area{
+    margin-top:60px;
+    gap:120px;
+}

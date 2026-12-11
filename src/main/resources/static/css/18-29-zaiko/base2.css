@@ -1,0 +1,194 @@
+/* =====================================
+   base2.css : 在庫管理・発注ページ(18〜29)共通
+   各ページのCSSより先に読み込むこと
+===================================== */
+
+/* -------------------- リセット -------------------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* -------------------- カラー変数 -------------------- */
+:root{
+    --main:#B8E0F6;
+    --sub:#E3F3FC;
+    --bg:#F4FAFD;
+    --accent:#0284C7;
+    --border:#BFE0F2;
+    --text:#35566B;
+    --back:#D6ECF9;      /* 戻るボタン */
+    --dark:#333;         /* 詳細・修正・削除・確認など */
+    --shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+body{
+    background:var(--bg);
+    font-family:"Yu Gothic","Meiryo",sans-serif;
+    color:var(--text);
+}
+
+/* -------------------- コンテナ・タイトル -------------------- */
+.container{
+    width:700px;
+    margin:60px auto;
+    text-align:center;
+}
+
+h1{
+    text-align:center;
+    color:var(--accent);
+    font-size:34px;
+    margin-bottom:50px;
+}
+
+/* 完了メッセージ */
+.message{
+    font-size:22px;
+    margin-bottom:80px;
+}
+
+/* -------------------- 白いボックス共通 -------------------- */
+.result-box,
+.confirm-box,
+.confirm-area,
+.info-box{
+    background:#fff;
+    border:2px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+}
+
+/* 結果・確認ボックス（中央に文言を表示） */
+.result-box,
+.confirm-box{
+    width:600px;
+    height:250px;
+    margin:0 auto 70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.result-box p,
+.confirm-box p{
+    font-size:20px;
+}
+
+/* -------------------- テーブル -------------------- */
+.zaiko-table,
+.order-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.zaiko-table th,
+.order-table th{
+    background:var(--main);
+    padding:12px;
+    font-size:16px;
+}
+
+.zaiko-table td,
+.order-table td{
+    padding:12px;
+    border-bottom:1px solid var(--border);
+    font-size:16px;
+}
+
+.placeholder{
+    text-align:center;
+    padding:40px;
+    font-size:18px;
+}
+
+/* -------------------- フォーム -------------------- */
+.form-grid{
+    display:grid;
+    grid-template-columns:150px 300px 150px 300px;
+    gap:25px 40px;
+    align-items:center;
+}
+
+label{
+    font-weight:bold;
+}
+
+input[type=text],
+input[type=number],
+input[type=date],
+select{
+    width:100%;
+    height:42px;
+    padding:10px;
+    border:2px solid var(--border);
+    border-radius:8px;
+    background:#fff;
+    font-size:15px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:var(--accent);
+}
+
+/* -------------------- ボタン -------------------- */
+.button-area{
+    display:flex;
+    justify-content:center;
+    gap:80px;
+}
+
+/* 共通の形（:where で詳細度0 → ページ側で上書きしやすい） */
+:where(.button-area) button{
+    width:220px;
+    height:55px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+/* 黒ボタン（詳細・修正・削除・確認・実行） */
+.detail-btn,
+.edit-btn,
+.delete-btn,
+.confirm-btn,
+.exec-btn{
+    background:var(--dark);
+    color:#fff;
+}
+
+/* 登録 */
+.register-btn{
+    background:var(--main);
+    color:var(--text);
+}
+
+/* キャンセル */
+.cancel-btn{
+    background:var(--sub);
+    color:var(--text);
+}
+
+/* 戻る */
+.back-btn{
+    background:var(--back);
+    color:var(--text);
+}
+
+/* ホバー（全ボタン共通） */
+:where(.button-area) button:hover{
+    transform:translateY(-3px);
+    background:var(--accent);
+    color:#fff;
+}

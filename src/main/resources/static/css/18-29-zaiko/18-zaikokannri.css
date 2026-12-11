@@ -1,63 +1,20 @@
-/* 共通 */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 18 在庫管理メニュー（base2.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;   /* 水色 */
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* コンテナ */
-.container{
-    width:700px;
-    margin:80px auto;
-    text-align:center;
-}
-
-/* タイトル */
 h1{
-    color:var(--accent);
-    font-size:34px;
     margin-bottom:60px;
 }
 
-/* ボタンエリア */
 .button-area{
-    display:flex;
     flex-direction:column;
     gap:30px;
     align-items:center;
 }
 
-/* メニューボタン（水色に変更） */
 .menu-btn{
     width:260px;
     height:65px;
-    border:none;
     border-radius:12px;
-    background:var(--main);   /* ← 水色に変更 */
+    background:var(--main);
     color:var(--text);
     font-size:20px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.menu-btn:hover{
-    transform:translateY(-3px);
-    background:var(--accent); /* 濃い水色 */
-    color:white;
 }
