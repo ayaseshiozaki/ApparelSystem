@@ -1,144 +1,68 @@
-/* --------------------
-   共通
--------------------- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* 08 売上検索結果（base.css の後に読み込む） */
+
+.container{
+    width:100%;
+    margin:80px 0 0;
+    padding:0 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
 }
 
-:root {
-    --main-color: #B8E0F6;
-    --sub-color: #E3F3FC;
-    --bg-color: #F4FAFD;
-    --accent-color: #0284C7;
-    --border-color: #BFE0F2;
-    --text-color: #35566B;
+/* 検索結果枠 */
+.result-box{
+    display:block;
+    width:100%;
+    max-width:1100px;
+    min-height:250px;
+    margin-bottom:50px;
+    padding:25px;
+    overflow-x:auto;
 }
 
-body {
-    font-family: "Yu Gothic", "Meiryo", sans-serif;
-    background: var(--bg-color);
-    color: var(--text-color);
+.result-box p{
+    font-size:20px;
+    margin-bottom:20px;
 }
 
-/* --------------------
-   全体
--------------------- */
-.container {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 80px;
-    padding: 0 20px;
-}
-
-/* --------------------
-   タイトル
--------------------- */
-h1 {
-    color: var(--accent-color);
-    font-size: 34px;
-    margin-bottom: 50px;
-    text-align: center;
-}
-
-/* --------------------
-   検索結果枠
--------------------- */
-.result-box {
-    display: block;
-    width: 100%;
-    max-width: 1100px;
-    min-height: 250px;
-    height: auto;
-
-    background: #fff;
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
-
-    margin-bottom: 50px;
-    padding: 25px;
-
-    overflow-x: auto;
-}
-
-/* 検索結果の見出し */
-.result-box p {
-    color: var(--text-color);
-    font-size: 20px;
-    margin-bottom: 20px;
-}
-
-/* --------------------
-   検索結果テーブル
--------------------- */
-.result-box table {
-    width: 100%;
-    min-width: 850px;
-    border-collapse: collapse;
-    table-layout: fixed;
+.result-box table{
+    width:100%;
+    min-width:850px;
+    border-collapse:collapse;
+    table-layout:fixed;
 }
 
 .result-box th,
-.result-box td {
-    border: 1px solid var(--border-color);
-    padding: 12px 8px;
-    text-align: center;
-    overflow-wrap: anywhere;
+.result-box td{
+    border:1px solid var(--border);
+    padding:12px 8px;
+    text-align:center;
+    overflow-wrap:anywhere;
 }
 
-.result-box th {
-    background: var(--sub-color);
-    color: var(--text-color);
+.result-box th{
+    background:var(--sub);
 }
 
-.result-box td {
-    background: #fff;
+.result-box td{
+    background:#fff;
 }
 
-/* --------------------
-   削除ボタン
--------------------- */
-.result-box .btn-delete {
-    background: #4BA3D9;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 6px 10px;
-    cursor: pointer;
+.result-box .btn-delete{
+    background:var(--danger);
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    padding:6px 10px;
+    cursor:pointer;
 }
 
-/* --------------------
-   戻るボタン
--------------------- */
-.button-area {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin-bottom: 50px;
+/* ボタン */
+.button-area{
+    gap:40px;
+    margin-bottom:50px;
 }
 
-.button-area button {
-    width: 180px;
-    height: 55px;
-    border: none;
-    border-radius: 10px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.btn-back {
-    background: #D6ECF9;
-    color: var(--text-color);
-}
-
-.button-area button:hover {
-    transform: translateY(-3px);
-    background: var(--accent-color);
-    color: white;
+.button-area button{
+    width:180px;
 }

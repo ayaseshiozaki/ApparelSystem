@@ -1,60 +1,53 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+body{
+  background:#e6f4fb;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:50px;
 }
 
-body {
-  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-  background-color: #e6f4fb;   /* 薄い水色 */
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 50px;
+.grid-container{
+  display:grid;
+  grid-template-columns:repeat(2, 260px);
+  gap:30px;
 }
 
-.grid-container {
-  display: grid;
-  grid-template-columns: repeat(2, 260px);
-  gap: 30px;
+.grid-card{
+  background:var(--main);
+  padding:20px;
+  border-radius:4px;
+  aspect-ratio:1 / 1;
+  cursor:pointer;
+  transition:background-color .2s, transform .2s;
 }
 
-.grid-card {
-  background-color: #b8e0f6;   /* 水色 */
-  padding: 20px;
-  border-radius: 4px;
-  aspect-ratio: 1 / 1;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
+.grid-card:hover{
+  background:#9fd3f0;
+  transform:translateY(-4px);
 }
 
-.grid-card:hover {
-  background-color: #9fd3f0;   /* ホバー時は少し濃い水色 */
-  transform: translateY(-4px);
+.white-box{
+  background:#fff;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  border-radius:2px;
 }
 
-.white-box {
-  background-color: #ffffff;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px;
-  border-radius: 2px;
+.white-box img{
+  width:160px;
+  height:160px;
+  object-fit:contain;
 }
 
-.white-box img {
-  width: 160px;
-  height: 160px;
-  object-fit: contain;
-}
-
-.white-box p {
-  color: #0284c7;              /* 水色系の文字色 */
-  font-weight: bold;
-  font-size: 14px;
+.white-box p{
+  color:var(--accent);
+  font-weight:bold;
+  font-size:14px;
 }

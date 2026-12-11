@@ -1,0 +1,276 @@
+/* =====================================
+   base.css : 全ページ共通
+   各ページのCSSより先に読み込むこと
+===================================== */
+
+/* -------------------- リセット -------------------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* -------------------- カラー変数 -------------------- */
+:root{
+    --main:#B8E0F6;
+    --sub:#E3F3FC;
+    --bg:#F4FAFD;
+    --accent:#0284C7;
+    --border:#BFE0F2;
+    --text:#35566B;
+    --back:#D6ECF9;      /* 戻るボタン */
+    --danger:#4BA3D9;    /* 削除ボタン */
+    --shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+body{
+    background:var(--bg);
+    font-family:"Yu Gothic","Meiryo",sans-serif;
+    color:var(--text);
+}
+
+/* -------------------- コンテナ・タイトル -------------------- */
+.container,
+.page-wrapper{
+    width:900px;
+    margin:80px auto;
+}
+
+h1,
+.page-title{
+    text-align:center;
+    color:var(--accent);
+    font-size:34px;
+    margin-bottom:50px;
+}
+
+/* -------------------- 白いボックス共通 -------------------- */
+.list-box,
+.confirm-box,
+.result-box,
+.card,
+.graph-box{
+    background:#fff;
+    border:2px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+}
+
+.card{
+    padding:20px;
+}
+
+/* 確認ボックス（基本は中央に文言を表示） */
+.confirm-box{
+    width:600px;
+    height:250px;
+    margin:0 auto 70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.confirm-box p{
+    font-size:20px;
+}
+
+/* 完了メッセージ */
+.message,
+.complete-message{
+    font-size:22px;
+    margin-bottom:80px;
+}
+
+/* エラーメッセージ */
+.error{
+    padding:12px 20px;
+    border:2px solid #F2A7A7;
+    border-radius:10px;
+    background:#FFF0F0;
+    color:#C2413F;
+    font-weight:bold;
+    text-align:center;
+}
+
+/* -------------------- フォーム -------------------- */
+.form-grid{
+    display:grid;
+    grid-template-columns:110px 260px 110px 260px;
+    gap:22px 40px;
+    align-items:center;
+}
+
+/* 空セルの段差を消す */
+.form-grid > div:empty{
+    height:0;
+    padding:0;
+    margin:0;
+}
+
+label{
+    font-weight:bold;
+}
+
+input[type=text],
+input[type=number],
+input[type=date],
+select{
+    width:100%;
+    height:42px;
+    padding:10px;
+    border:2px solid var(--border);
+    border-radius:8px;
+    font-size:15px;
+    background:#fff;
+    color:var(--text);
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:var(--accent);
+}
+
+.radio-group,
+.check-group{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+/* -------------------- 一覧テーブル（.list-table） -------------------- */
+.list-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.list-table th,
+.list-table td{
+    padding:10px 6px;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+.list-table th{
+    background:var(--main);
+}
+
+.list-table td{
+    border-bottom:1px solid var(--border);
+}
+
+.list-table .placeholder{
+    padding:40px;
+    text-align:center;
+}
+
+/* -------------------- ボタン -------------------- */
+/* 共通の形（:where で詳細度を0にして、ページ側で上書きしやすくしている） */
+:where(.button-area, .register-row) button,
+.btn-send,
+.btn-register,
+.btn-back,
+.btn-menu{
+    width:220px;
+    height:55px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.button-area,
+.register-row{
+    display:flex;
+    justify-content:center;
+    gap:80px;
+}
+
+/* 通常ボタン（検索・実行・登録・送信） */
+.search-btn,
+.exec-btn,
+.btn-register,
+.btn-send{
+    background:var(--main);
+    color:var(--text);
+}
+
+/* 戻るボタン */
+.back-btn,
+.btn-back,
+.btn-menu{
+    background:var(--back);
+    color:var(--text);
+}
+
+/* 削除ボタン */
+.delete-btn{
+    background:var(--danger);
+    color:#fff;
+}
+
+/* ホバー（全ボタン共通） */
+:where(.button-area, .register-row) button:hover,
+.btn-send:hover,
+.btn-register:hover,
+.btn-back:hover,
+.btn-menu:hover,
+.search-btn:hover,
+.exec-btn:hover,
+.back-btn:hover,
+.delete-btn:hover{
+    transform:translateY(-3px);
+    background:var(--accent);
+    color:#fff;
+}
+
+/* -------------------- メニューカード -------------------- */
+.menu-container{
+    width:90%;
+    max-width:1200px;
+    margin:80px auto;
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.menu-card{
+    width:210px;
+    height:210px;
+    background:var(--sub);
+    border:2px solid var(--border);
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    transition:all .3s;
+}
+
+.menu-card:hover{
+    background:var(--main);
+    transform:translateY(-6px);
+    box-shadow:0 8px 20px rgba(2,132,199,.25);
+}
+
+.menu-card img,
+.menu-card svg{
+    width:90px;
+    height:90px;
+    margin-bottom:20px;
+}
+
+.menu-card svg{
+    color:var(--accent);
+}
+
+.menu-card p{
+    color:var(--accent);
+    font-size:28px;
+    font-weight:bold;
+}
