@@ -484,7 +484,8 @@ public class SaleController {
     /**
      * 2026年の売上集計画面
      *
-     * 月別売上数量・売れ筋TOP10・死に筋ワースト10を表示する。
+     * 月別売上数量・売れ筋TOP10・死に筋ワースト10・
+     * 年代ターゲット一致率を表示する。
      */
     @GetMapping("/summary")
     public String showSalesSummary(Model model) {
@@ -535,7 +536,16 @@ public class SaleController {
                 worst10Products
         );
 
-        // ④ 売上集計画面を表示
+        // ④ 販売対象年代と実際の購入者年代の一致率を取得
+        List<Object[]> targetAgeMatchRates =
+                saleRepository.getTargetAgeMatchRates(start, end);
+
+        model.addAttribute(
+                "targetAgeMatchRates",
+                targetAgeMatchRates
+        );
+
+        // ⑤ 売上集計画面を表示
         return "03-17-uriage/17-uriagesyuukei";
     }
 
