@@ -1,0 +1,9 @@
+/* 33 仕入れ先登録完了（base3.css の後に読み込む） */
+
+.container{
+    margin:80px auto;
+}
+
+.button-area button{
+    width:220px;
+}

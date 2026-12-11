@@ -1,40 +1,5 @@
-/* 共通 */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 31 仕入れ先登録（base3.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* コンテナ */
-.container{
-    width:700px;
-    margin:60px auto;
-    text-align:center;
-}
-
-/* タイトル */
-h1{
-    color:var(--accent);
-    font-size:34px;
-    margin-bottom:50px;
-}
-
-/* フォーム */
 .form-area{
     width:500px;
     margin:0 auto;
@@ -44,62 +9,6 @@ h1{
     text-align:left;
 }
 
-label{
-    font-size:18px;
-    font-weight:bold;
-    color:var(--text);
-}
-
-input[type=text],
-input[type=email],
-input[type=date]
-{
-    width:100%;
-    height:45px;
-    padding:10px;
-    border:2px solid var(--border);
-    border-radius:8px;
-    background:white;
-    font-size:16px;
-}
-
-input:focus{
-    outline:none;
-    border-color:var(--accent);
-}
-
-/* ボタンエリア */
 .button-area{
-    display:flex;
-    justify-content:center;
-    gap:40px;
     margin-top:40px;
-}
-
-/* ボタン */
-button{
-    width:180px;
-    height:55px;
-    border:none;
-    border-radius:10px;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.register-btn{
-    background:var(--main);
-    color:var(--text);
-}
-
-.cancel-btn{
-    background:#E3F3FC;
-    color:var(--text);
-}
-
-button:hover{
-    transform:translateY(-3px);
-    background:var(--accent);
-    color:white;
 }

@@ -1,98 +1,10 @@
-/* 共通 */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 40 仕入れ先削除 検索結果（base3.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* コンテナ */
-.container{
-    width:700px;
-    margin:60px auto;
-    text-align:center;
-}
-
-/* タイトル */
 h1{
-    color:var(--accent);
-    font-size:34px;
     margin-bottom:60px;
 }
 
-/* 結果表示枠 */
-.result-box{
-    width:600px;
-    height:250px;
-    background:white;
-    border:2px solid var(--border);
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
-    margin:0 auto 70px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-.result-box p{
-    font-size:20px;
-    color:var(--text);
-}
-
-/* ボタンエリア */
-.button-area{
-    display:flex;
-    justify-content:center;
-    gap:40px;
-}
-
-/* ボタン共通 */
-button{
-    width:180px;
-    height:55px;
-    border:none;
-    border-radius:10px;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
-}
-
-/* 修正ボタン */
-.edit-btn{
-    background:#333;
-    color:white;
-}
-
-/* 削除ボタン */
+/* このページの削除ボタンは赤ではなく水色系の濃い色 */
 .delete-btn{
-    background:#0284C7;
-    color:white;
-}
-
-/* 戻るボタン */
-.back-btn{
-    background:#D6ECF9;
-    color:var(--text);
-}
-
-/* ホバー */
-button:hover{
-    transform:translateY(-3px);
     background:var(--accent);
-    color:white;
 }

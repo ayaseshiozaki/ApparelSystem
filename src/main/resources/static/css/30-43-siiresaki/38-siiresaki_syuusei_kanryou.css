@@ -1,68 +1,9 @@
-/* 共通 */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 38 仕入れ先修正完了（base3.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* コンテナ */
 .container{
-    width:700px;
     margin:80px auto;
-    text-align:center;
 }
 
-/* タイトル */
-h1{
-    color:var(--accent);
-    font-size:34px;
-    margin-bottom:50px;
-}
-
-/* メッセージ */
-.message{
-    font-size:22px;
-    margin-bottom:80px;
-    color:var(--text);
-}
-
-/* ボタンエリア */
-.button-area{
-    display:flex;
-    justify-content:center;
-}
-
-/* ボタン */
-.back-btn{
+.button-area button{
     width:220px;
-    height:55px;
-    border:none;
-    border-radius:10px;
-    background:#D6ECF9;
-    color:var(--text);
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.back-btn:hover{
-    transform:translateY(-3px);
-    background:var(--accent);
-    color:white;
 }

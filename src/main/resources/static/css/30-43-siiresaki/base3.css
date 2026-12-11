@@ -1,0 +1,194 @@
+/* =====================================
+   base3.css : 仕入れ先管理ページ(30〜43)共通
+   各ページのCSSより先に読み込むこと
+===================================== */
+
+/* -------------------- リセット -------------------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* -------------------- カラー変数 -------------------- */
+:root{
+    --main:#B8E0F6;
+    --sub:#E3F3FC;
+    --bg:#F4FAFD;
+    --accent:#0284C7;
+    --border:#BFE0F2;
+    --text:#35566B;
+    --back:#D6ECF9;      /* 戻るボタン */
+    --dark:#333;         /* 確認・実行・修正・一覧へ */
+    --danger:#D9534F;    /* 削除（赤） */
+    --shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+body{
+    background:var(--bg);
+    font-family:"Yu Gothic","Meiryo",sans-serif;
+    color:var(--text);
+}
+
+/* -------------------- コンテナ・タイトル -------------------- */
+.container{
+    width:700px;
+    margin:60px auto;
+    text-align:center;
+}
+
+h1{
+    text-align:center;
+    color:var(--accent);
+    font-size:34px;
+    margin-bottom:50px;
+}
+
+/* 完了メッセージ */
+.message{
+    font-size:22px;
+    margin-bottom:80px;
+}
+
+/* -------------------- カード（入力・確認エリア） -------------------- */
+.confirm-area,
+.search-area,
+.edit-area,
+.delete-area{
+    width:500px;
+    margin:0 auto;
+    padding:30px 40px;
+    background:#fff;
+    border:2px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    text-align:left;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--accent);
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+/* カード内のラベルは縦積み */
+.confirm-area label,
+.search-area label,
+.edit-area label,
+.delete-area label{
+    display:block;
+    margin-top:20px;
+}
+
+/* 確認表示の値 */
+.value{
+    font-size:18px;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+    margin-bottom:10px;
+}
+
+/* -------------------- 結果・確認ボックス -------------------- */
+.result-box,
+.confirm-box{
+    width:600px;
+    height:250px;
+    margin:0 auto 70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#fff;
+    border:2px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+}
+
+.result-box p,
+.confirm-box p{
+    font-size:20px;
+}
+
+/* -------------------- フォーム -------------------- */
+label{
+    font-size:18px;
+    font-weight:bold;
+}
+
+input[type=text],
+input[type=email],
+input[type=date],
+input[type=number]{
+    width:100%;
+    height:45px;
+    padding:10px;
+    border:2px solid var(--border);
+    border-radius:8px;
+    background:#fff;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    border-color:var(--accent);
+}
+
+/* -------------------- ボタン -------------------- */
+.button-area{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+}
+
+/* 共通の形（:where で詳細度0 → ページ側で上書きしやすい） */
+:where(.button-area) button{
+    width:180px;
+    height:55px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+/* 登録・検索 */
+.register-btn,
+.search-btn{
+    background:var(--main);
+    color:var(--text);
+}
+
+/* キャンセル */
+.cancel-btn{
+    background:var(--sub);
+    color:var(--text);
+}
+
+/* 戻る */
+.back-btn{
+    background:var(--back);
+    color:var(--text);
+}
+
+/* 黒ボタン（確認・実行・修正・一覧へ） */
+.confirm-btn,
+.exec-btn,
+.edit-btn,
+.list-btn{
+    background:var(--dark);
+    color:#fff;
+}
+
+/* 削除（赤） */
+.delete-btn{
+    background:var(--danger);
+    color:#fff;
+}
+
+/* ホバー（全ボタン共通） */
+:where(.button-area) button:hover{
+    transform:translateY(-3px);
+    background:var(--accent);
+    color:#fff;
+}

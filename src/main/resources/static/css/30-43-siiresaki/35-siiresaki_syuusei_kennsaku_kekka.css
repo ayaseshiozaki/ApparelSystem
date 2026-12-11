@@ -1,117 +1,70 @@
-/* 共通 */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 35 仕入れ先修正 検索結果（base3.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* コンテナ：横幅を1050pxに拡張してゆったり表示 */
 .container{
-    width: 1050px;
-    margin: 50px auto;
-    text-align: center;
+    width:1050px;
+    margin:50px auto;
 }
 
-/* タイトル */
 h1{
-    color:var(--accent);
-    font-size:34px;
     margin-bottom:35px;
 }
 
-/* 結果表示枠：固定幅・高さを解除し、テーブル全体を包むカードに変更 */
+/* 結果枠：固定サイズを解除し、テーブル全体を包むカードにする */
 .result-box{
-    width: 100%;
-    background: white;
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(184, 224, 246, 0.25);
-    padding: 25px 30px;
-    margin-bottom: 40px;
+    width:100%;
+    height:auto;
+    display:block;
+    padding:25px 30px;
+    margin:0 auto 40px;
 }
 
 .result-box p{
-    font-size: 18px;
-    color: var(--text);
-    padding: 30px 0;
+    font-size:18px;
+    padding:30px 0;
 }
 
-/* テーブルスタイル */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
+/* テーブル */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
 }
 
-th, td {
-    border: 1px solid var(--border);
-    padding: 12px 14px;
-    text-align: left;
-    font-size: 15px;
+th,
+td{
+    border:1px solid var(--border);
+    padding:12px 14px;
+    text-align:left;
+    font-size:15px;
 }
 
-th {
-    background-color: var(--sub);
-    color: var(--text);
-    font-weight: bold;
+th{
+    background:var(--sub);
+    font-weight:bold;
 }
 
-/* 操作ボタン（修正ボタン） */
-.action-btn {
-    background: var(--main);
-    color: var(--text);
-    border: none;
-    padding: 7px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-    text-decoration: none;
-    font-weight: bold;
-    display: inline-block;
-    transition: .2s;
+/* 操作ボタン（修正） */
+.action-btn{
+    display:inline-block;
+    background:var(--main);
+    color:var(--text);
+    border:none;
+    padding:7px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.2s;
 }
 
-.action-btn:hover {
-    background: var(--accent);
-    color: white;
+.action-btn:hover{
+    background:var(--accent);
+    color:#fff;
 }
 
-/* 下部ボタンエリア */
-.button-area{
-    display: flex;
-    justify-content: center;
-}
-
-/* 戻るボタン */
-.back-btn{
-    width: 200px;
-    height: 50px;
-    border: none;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    background: #E3F3FC;
-    color: var(--text);
-    transition: .2s;
-}
-
-.back-btn:hover{
-    transform: translateY(-2px);
-    background: var(--accent);
-    color: white;
+/* 戻るボタン（このページだけ少し小さめ） */
+.button-area button{
+    width:200px;
+    height:50px;
+    font-size:17px;
 }
