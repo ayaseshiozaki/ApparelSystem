@@ -1,37 +1,7 @@
-/* -------------------- 共通 -------------------- */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 07 売上削除（検索条件）（base.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* -------------------- コンテナ -------------------- */
-.container{
-    width:900px;
-    margin:80px auto;
-}
-
-/* -------------------- タイトル -------------------- */
 h1{
-    text-align:center;
-    color:var(--accent);
     margin-bottom:20px;
-    font-size:34px;
 }
 
 .section-label{
@@ -40,84 +10,14 @@ h1{
     font-size:15px;
 }
 
-/* -------------------- フォーム配置（ラベル｜入力欄 を2列） -------------------- */
 .form-grid{
-    display:grid;
     grid-template-columns:110px 1fr 110px 1fr;
-    gap:22px 40px;
-    align-items:center;
 }
 
-label{
-    font-weight:bold;
-    color:var(--text);
-}
-
-/* -------------------- 入力欄 -------------------- */
-input[type=text],
-input[type=number],
-input[type=date],
-select{
-    width:100%;
-    height:42px;
-    padding:10px;
-    border:2px solid var(--border);
-    border-radius:8px;
-    font-size:15px;
-    background:white;
-    color:var(--text);
-}
-
-input:focus,
-select:focus{
-    outline:none;
-    border-color:var(--accent);
-}
-
-/* -------------------- エラーメッセージ -------------------- */
 .error{
     margin-top:30px;
-    padding:12px 20px;
-    border:2px solid #F2A7A7;
-    border-radius:10px;
-    background:#FFF0F0;
-    color:#C2413F;
-    font-weight:bold;
-    text-align:center;
 }
 
-/* -------------------- ボタン -------------------- */
 .button-area{
     margin-top:50px;
-    display:flex;
-    justify-content:center;
-    gap:80px;
-}
-
-button{
-    width:220px;
-    height:55px;
-    border:none;
-    border-radius:10px;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
-    white-space:nowrap;
-}
-
-.search-btn{
-    background:var(--main);
-    color:var(--text);
-}
-
-.back-btn{
-    background:#D6ECF9;
-    color:var(--text);
-}
-
-button:hover{
-    transform:translateY(-3px);
-    background:var(--accent);
-    color:white;
 }

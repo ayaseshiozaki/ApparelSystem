@@ -1,73 +1,64 @@
-/* 共通 */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* 17 売上集計ダッシュボード（base.css の後に読み込む） */
 
-:root{
-    --main:#B8E0F6;
-    --sub:#E3F3FC;
-    --bg:#F4FAFD;
-    --accent:#0284C7;
-    --border:#BFE0F2;
-    --text:#35566B;
-}
-
-body{
-    background:var(--bg);
-    font-family:"Yu Gothic","Meiryo",sans-serif;
-    color:var(--text);
-}
-
-/* コンテナ */
 .container{
-    width:1100px;
-    margin:40px auto;
+    width:96%;
+    max-width:1500px;
+    margin:20px auto;
 }
 
-/* タイトル */
-h1{
-    text-align:center;
-    color:var(--accent);
-    font-size:34px;
-    margin-bottom:40px;
+/* ヘッダー */
+.dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:14px;
 }
 
-/* 期間・店舗情報 */
+.dashboard-header h1{
+    margin:0;
+    font-size:26px;
+}
+
 .info-area{
-    text-align:center;
-    margin-bottom:40px;
-    font-size:18px;
+    margin:0;
+    text-align:right;
+    font-size:13px;
 }
 
-/* サマリーカード */
+/* 集計カード */
 .summary-grid{
     display:grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap:25px;
-    margin-bottom:50px;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:12px;
+    margin-bottom:16px;
 }
 
 .card{
-    background:white;
-    border:2px solid var(--border);
-    border-radius:12px;
-    padding:20px;
     text-align:center;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.summary-grid .card{
+    padding:14px 18px;
 }
 
 .card h2{
-    font-size:20px;
-    margin-bottom:10px;
     color:var(--accent);
 }
 
-.card .value{
-    font-size:26px;
-    font-weight:bold;
+.summary-grid .card h2{
+    font-size:13px;
     margin-bottom:8px;
+}
+
+.card .value{
+    font-weight:bold;
+}
+
+.summary-grid .card .value{
+    font-size:25px;
+    margin-bottom:8px;
+    color:var(--accent);
 }
 
 .card .diff{
@@ -75,14 +66,10 @@ h1{
     color:#555;
 }
 
-/* グラフエリア */
+/* グラフ */
 .graph-box{
-    background:white;
-    border:2px solid var(--border);
-    border-radius:12px;
     padding:20px;
     margin-bottom:50px;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
 }
 
 .graph-box h2{
@@ -97,8 +84,32 @@ h1{
     display:flex;
     justify-content:center;
     align-items:center;
-    color:var(--text);
     font-size:18px;
+}
+
+.chart-bar{
+    background:linear-gradient(180deg, var(--main), var(--accent));
+}
+
+/* グラフと一覧を横並び */
+.monthly-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1.7fr) minmax(300px, 1fr);
+    gap:14px;
+}
+
+.panel{
+    min-width:0;
+    background:#fff;
+    border:2px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+}
+
+.panel h2{
+    margin-bottom:14px;
+    font-size:17px;
+    color:var(--accent);
 }
 
 /* テーブル */
@@ -110,23 +121,34 @@ h1{
 .sales-table{
     width:100%;
     border-collapse:collapse;
-    background:white;
+    background:#fff;
     border-radius:12px;
     overflow:hidden;
-    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    box-shadow:var(--shadow);
 }
 
 .sales-table th{
     background:var(--main);
     padding:12px;
     font-size:16px;
-    color:var(--text);
 }
 
 .sales-table td{
     padding:12px;
     border-bottom:1px solid var(--border);
     font-size:16px;
+}
+
+.monthly-table-wrap{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:10px;
+}
+
+.monthly-table-wrap .sales-table th,
+.monthly-table-wrap .sales-table td{
+    padding:5px 8px;
+    font-size:13px;
 }
 
 /* もっと見る */
@@ -140,7 +162,7 @@ h1{
     height:50px;
     border:none;
     border-radius:10px;
-    background:#D6ECF9;
+    background:var(--back);
     color:var(--text);
     font-size:18px;
     font-weight:bold;
@@ -151,190 +173,78 @@ h1{
 .more-btn:hover{
     transform:translateY(-3px);
     background:var(--accent);
-    color:white;
-}
-/* =====================================
-   コンパクトダッシュボード用
-===================================== */
-
-/* 全体 */
-body {
-    background: #F4FAFD;
-    color: #35566B;
-}
-
-.container {
-    width: 96%;
-    max-width: 1500px;
-    margin: 20px auto;
-}
-
-/* ヘッダー */
-.dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 14px;
-}
-
-.dashboard-header h1 {
-    margin: 0;
-    font-size: 26px;
-    color: #0284C7;
-}
-
-.info-area {
-    margin: 0;
-    text-align: right;
-    font-size: 13px;
-}
-
-/* 集計カード */
-.summary-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.summary-grid .card {
-    padding: 14px 18px;
-    border: 2px solid #BFE0F2;
-    border-radius: 12px;
-}
-
-.summary-grid .card h2 {
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-.summary-grid .card .value {
-    font-size: 25px;
-    color: #0284C7;
-}
-
-/* グラフと一覧を横並び */
-.monthly-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
-    gap: 14px;
-}
-
-/* パネル */
-.panel {
-    min-width: 0;
-    background: white;
-    border: 2px solid #BFE0F2;
-    border-radius: 12px;
-    padding: 16px;
-}
-
-.panel h2 {
-    margin-bottom: 14px;
-    font-size: 17px;
-    color: #0284C7;
-}
-
-/* 棒グラフ */
-.chart-bar {
-    background: linear-gradient(
-            180deg,
-            #B8E0F6,
-            #0284C7
-    );
-}
-
-/* 月別一覧 */
-.monthly-table-wrap {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.monthly-table-wrap .sales-table th,
-.monthly-table-wrap .sales-table td {
-    padding: 5px 8px;
-    font-size: 13px;
+    color:#fff;
 }
 
 /* ランキング */
-.ranking-section {
-    margin-top: 16px;
+.ranking-section{
+    margin-top:16px;
 }
 
-.ranking-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
+.ranking-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:14px;
 }
 
-.tab-btn {
-    background: #E3F3FC;
-    border: 1px solid #BFE0F2;
-    color: #35566B;
-    padding: 10px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
+.tab-btn{
+    background:var(--sub);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-.tab-btn.active {
-    background: #0284C7;
-    color: white;
-    border-color: #0284C7;
+.tab-btn.active{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
 }
 
-.tab-panel {
-    display: none;
+.tab-panel{
+    display:none;
 }
 
-.tab-panel.active {
-    display: block;
+.tab-panel.active{
+    display:block;
 }
 
-/* 期間指定 */
-.search-btn {
-    background: #0284C7;
+/* 期間指定・戻る（このページのみ配色が異なる） */
+.search-btn{
+    background:var(--accent);
+    color:#fff;
 }
 
-.search-btn:hover {
-    background: #026AA2;
+.search-btn:hover{
+    background:#026AA2;
 }
 
-/* 戻るボタン */
-.back-btn {
-    background: #B8E0F6;
-    color: #35566B;
+.back-btn{
+    background:var(--main);
 }
 
-.back-btn:hover {
-    background: #0284C7;
-    color: white;
-}
-
-/* スマホ・小さい画面 */
-@media (max-width: 900px) {
-    .monthly-grid {
-        grid-template-columns: 1fr;
+/* 小さい画面 */
+@media (max-width:900px){
+    .monthly-grid{
+        grid-template-columns:1fr;
     }
-
-    .summary-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .summary-grid{
+        grid-template-columns:repeat(2, 1fr);
     }
 }
 
-@media (max-width: 600px) {
-    .dashboard-header {
-        flex-direction: column;
-        align-items: flex-start;
+@media (max-width:600px){
+    .dashboard-header{
+        flex-direction:column;
+        align-items:flex-start;
     }
-
-    .info-area {
-        text-align: left;
+    .info-area{
+        text-align:left;
     }
-
-    .monthly-table-wrap {
-        grid-template-columns: 1fr;
+    .monthly-table-wrap{
+        grid-template-columns:1fr;
     }
 }
