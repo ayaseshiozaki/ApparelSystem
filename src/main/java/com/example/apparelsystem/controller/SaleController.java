@@ -293,7 +293,6 @@ public class SaleController {
      */
     @GetMapping("/delete-search")
     public String searchSalesForDelete(
-
             @RequestParam(required = false) String saleID,
             @RequestParam(required = false) String lineID,
             @RequestParam(required = false) String saleDate,
@@ -301,7 +300,6 @@ public class SaleController {
             @RequestParam(required = false) String ageGroup,
             @RequestParam(required = false) String gender,
             @RequestParam(required = false) String paymentMethod,
-
             Model model) {
 
         LocalDateTime startDate = null;
@@ -451,13 +449,9 @@ public class SaleController {
         // 削除履歴を作成
         SaleDeleteLog deleteLog = new SaleDeleteLog();
 
-        // どの売上を削除したか
         deleteLog.setSaleID(sale.getSaleID());
-
-        // いつ削除したか
         deleteLog.setDeletedAt(LocalDateTime.now());
 
-        // 誰が削除したか
         // ログイン機能がまだないため一旦固定
         deleteLog.setDeletedBy("未設定");
 
@@ -485,7 +479,8 @@ public class SaleController {
      * 2026年の売上集計画面
      *
      * 月別販売数量・月別売上金額・売れ筋TOP10・
-     * 死に筋ワースト10・年代ターゲット一致率を表示する。
+     * 死に筋ワースト10・年代ターゲット一致率・
+     * 時間帯別売上分析を表示する。
      */
     @GetMapping("/summary")
     public String showSalesSummary(Model model) {
@@ -512,7 +507,6 @@ public class SaleController {
             monthlySales[month - 1] = quantity;
         }
 
-        // 月別売上数量をHTMLへ渡す
         model.addAttribute(
                 "monthlySales",
                 monthlySales
@@ -536,7 +530,6 @@ public class SaleController {
             monthlyAmounts[month - 1] = amount;
         }
 
-        // 月別売上金額をHTMLへ渡す
         model.addAttribute(
                 "monthlyAmounts",
                 monthlyAmounts
@@ -581,7 +574,56 @@ public class SaleController {
                 targetAgeMatchRates
         );
 
-        // ⑥ 売上集計画面を表示
+        // ⑥ 独自集計② 時間帯別売上分析
+        List<Object[]> timeSlotResults =
+                saleRepository.getSalesByTimeSlot(start, end);
+
+        // 時間帯別の集計結果
+        long[] timeSlotCounts = new long[7];
+        long[] timeSlotQuantities = new long[7];
+        long[] timeSlotAmounts = new long[7];
+
+        for (Object[] row : timeSlotResults) {
+
+            int slot = ((Number) row[0]).intValue();
+
+            if (slot < 0 || slot >= 7) {
+                continue;
+            }
+
+            timeSlotCounts[slot] =
+                    row[1] == null
+                            ? 0L
+                            : ((Number) row[1]).longValue();
+
+            timeSlotQuantities[slot] =
+                    row[2] == null
+                            ? 0L
+                            : ((Number) row[2]).longValue();
+
+            timeSlotAmounts[slot] =
+                    row[3] == null
+                            ? 0L
+                            : ((Number) row[3]).longValue();
+        }
+
+        // HTMLへ渡す
+        model.addAttribute(
+                "timeSlotCounts",
+                timeSlotCounts
+        );
+
+        model.addAttribute(
+                "timeSlotQuantities",
+                timeSlotQuantities
+        );
+
+        model.addAttribute(
+                "timeSlotAmounts",
+                timeSlotAmounts
+        );
+
+        // ⑦ 売上集計画面を表示
         return "03-17-uriage/17-uriagesyuukei";
     }
 
@@ -595,7 +637,6 @@ public class SaleController {
             Model model,
             RedirectAttributes redirectAttributes) {
 
-        // 開始日と終了日を変換
         LocalDate start = LocalDate.parse(startDate);
         LocalDate end = LocalDate.parse(endDate);
 
@@ -610,23 +651,32 @@ public class SaleController {
             return "redirect:/sales/summary";
         }
 
-        // 開始日の0時から終了日の翌日0時まで
         LocalDateTime startDateTime = start.atStartOfDay();
-        LocalDateTime endDateTime = end.plusDays(1).atStartOfDay();
+        LocalDateTime endDateTime =
+                end.plusDays(1).atStartOfDay();
 
-        // 指定期間のTOP10を取得
         List<Object[]> periodTop10 =
                 saleRepository.getTop10Products(
                         startDateTime,
                         endDateTime
                 );
 
-        // HTMLへ渡す
-        model.addAttribute("periodTop10", periodTop10);
-        model.addAttribute("startDate", startDate);
-        model.addAttribute("endDate", endDate);
+        model.addAttribute(
+                "periodTop10",
+                periodTop10
+        );
 
-        // 月別集計・年間ランキングも表示する
+        model.addAttribute(
+                "startDate",
+                startDate
+        );
+
+        model.addAttribute(
+                "endDate",
+                endDate
+        );
+
+        // 既存の月別集計やランキングも表示する
         return showSalesSummary(model);
     }
 
@@ -640,7 +690,6 @@ public class SaleController {
             Model model,
             RedirectAttributes redirectAttributes) {
 
-        // 開始日と終了日を変換
         LocalDate start = LocalDate.parse(worstStartDate);
         LocalDate end = LocalDate.parse(worstEndDate);
 
@@ -655,21 +704,30 @@ public class SaleController {
             return "redirect:/sales/summary";
         }
 
-        // 開始日の0時から終了日の翌日0時まで
         LocalDateTime startDateTime = start.atStartOfDay();
-        LocalDateTime endDateTime = end.plusDays(1).atStartOfDay();
+        LocalDateTime endDateTime =
+                end.plusDays(1).atStartOfDay();
 
-        // 指定期間の死に筋ワースト10を取得
         List<Object[]> periodWorst10 =
                 saleRepository.getWorst10Products(
                         startDateTime,
                         endDateTime
                 );
 
-        // HTMLへ渡す
-        model.addAttribute("periodWorst10", periodWorst10);
-        model.addAttribute("worstStartDate", start);
-        model.addAttribute("worstEndDate", end);
+        model.addAttribute(
+                "periodWorst10",
+                periodWorst10
+        );
+
+        model.addAttribute(
+                "worstStartDate",
+                start
+        );
+
+        model.addAttribute(
+                "worstEndDate",
+                end
+        );
 
         // 既存の月別集計やランキングも表示する
         return showSalesSummary(model);
